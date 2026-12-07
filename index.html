@@ -67,7 +67,7 @@ window.DATA = {
   chessUser: "omistore",
   shelfGist: "c57907552788204f242e1a418b9a4757",
   shelfOwner: "mi-robo",
-  shelfLink: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757",
+  shelfLink: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757&o=mi-robo",
   booksBackup: "50+",
   youtubeApiKey: "",   /* paste your YouTube API key here to make YouTube live */
 
@@ -406,7 +406,7 @@ window.DATA = {
         { h: "What I read", p: "Bangla fiction, English literature and Biggan Chinta." },
         { h: "The counter", p: "Every book I finish goes on my Mi Robo Shelf, my own app, and the number above counts itself from there." }
       ],
-      links: [{ label: "See my shelf", url: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757" }] },
+      links: [{ label: "See my shelf", url: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757&o=mi-robo" }] },
     { title: "Cycling", img: "cycle.jpg", line: "I ride in the rain too.",
       story: [
         { h: "The ride", p: "My teal cycle and I go out even when it rains." }
@@ -661,7 +661,7 @@ window.DATA = {
   button.row:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--board-dark); }
   .row .more { display: inline-block; margin-top: 0.45rem; font-family: var(--label); font-size: 0.6rem; color: var(--gold); }
   .fig { margin: 1rem 0 0.4rem; }
-  .fig img { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: var(--oled); border: 3px solid var(--line); }
+  .fig img { display: block; width: auto; height: auto; max-width: 100%; max-height: 60vh; margin: 0 auto; border: 3px solid var(--line); }
   .fig figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--silk-dim); text-align: center; }
   .row .t { font-family: var(--head); font-size: 1.65rem; line-height: 1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
 
@@ -707,7 +707,8 @@ window.DATA = {
   dialog.sheet { overscroll-behavior: contain; }
   html.locked, html.locked body { overflow: hidden; }
   .media { border: 3px solid var(--line); background: var(--oled); margin-bottom: 0.6rem; }
-  .media img { display: block; width: 100%; max-height: 52vh; object-fit: contain; background: var(--oled); }
+  .media img { display: block; width: auto; height: auto; max-width: 100%; max-height: 52vh; margin: 0 auto; border: 3px solid var(--line); }
+  .media:has(> img) { border: 0; background: none; }
   .media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   .media.art svg { display: block; width: 100%; height: auto; }
   .strip { display: flex; gap: 0.5rem; overflow-x: auto; margin-bottom: 0.8rem; padding-bottom: 0.2rem; }
