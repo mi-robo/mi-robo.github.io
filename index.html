@@ -28,6 +28,8 @@
      status           : "ongoing" shows an Ongoing tag
      badge            : small label, like "Day 11"
      img              : a photo in the repo, like "lfr.jpg"
+     icon, iconBg     : an app icon shown on the card, and its background color
+     stat             : a small gold line on the card, like "23,916 questions"
      shot             : true for a tall phone screenshot
      gallery          : more photos inside the popup: ["a.jpg", "b.jpg"]
      github           : a folder in Mi-Robo-Projects (grabs its README photo)
@@ -46,6 +48,8 @@ window.DATA = {
   bangla: "শিখছি, বানাচ্ছি, দেখাচ্ছি।",
   birthday: "2007-12-13",
   peopleHelped: 16,
+  fieldsExplored: ["Video editing", "Cycling", "Robotics", "Chess", "Sudoku"],
+  hiPhoto: "hi.jpg",
 
   emails: [
     { label: "Personal and professional", email: "iam.abdullah.al.nayem@gmail.com" },
@@ -62,6 +66,7 @@ window.DATA = {
   /* Live sources */
   chessUser: "omistore",
   shelfGist: "c57907552788204f242e1a418b9a4757",
+  shelfOwner: "mi-robo",
   shelfLink: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757",
   booksBackup: "50+",
   youtubeApiKey: "",   /* paste your YouTube API key here to make YouTube live */
@@ -124,14 +129,104 @@ window.DATA = {
   ],
 
   aboutJourney: [
-    { h: "What it is", p: "My English channel for self-improvement and video editing challenges. It started around mid-2024." },
-    { h: "Videos", p: "A 7-day video editing journey, learning a book chapter in one day, improving my typing speed in one day, and daily record-beating challenges." },
-    { h: "What it gave me", p: "Viewers left kind comments on the editing. It taught me to learn on my own, and those editing skills now go into my Mi Robo videos." }
+    { h: "What it is", p: "My self-improvement channel, where I try random things and see what happens. Whatever I'm curious about that week, I test it on camera." },
+    { h: "The one that blew up", p: [
+      "A 7-day video editing challenge while I was learning DaVinci Resolve. It brought the channel most of its views and subscribers, and people still ask for more.",
+      "Day 1 got 28k views, Day 2 got 17k, Day 3 got 22k, and Day 4 reached 66k. Day 4 was my first ever edit in DaVinci Resolve."
+    ] },
+    { h: "Other things I've tried", list: [
+      "75 Hard, which I kept up for 16 days before I gave up",
+      "A full day without the internet",
+      "Finishing a book chapter in one day, and learning a coin trick in one day",
+      "Book reviews, exam tips and note-taking tips"
+    ] },
+    { h: "Why I keep it going", p: "Plenty of people asked for more editing videos, but I mostly run this channel for the fun of it. It's my excuse to try things, explore whatever I'm curious about, and see what sticks. And I'm not stopping." }
   ],
+  journeyFavorite: { label: "Watch my favorite edit", url: "https://www.instagram.com/reel/DKjc2SMRfMX/" },
 
   aiNote: "I design the features and structure, and use AI-assisted coding to write the code.",
 
   made: [
+    {
+      title: "Mi Robo Me", type: "app", icon: "icon-me.png", iconBg: "#e9ecf5", img: "app-me.jpg", shot: true,
+      line: "My habits, time, studies, faith and memories in one place.",
+      story: [
+        { h: "What it is", p: "A personal app I designed to track my whole life from one screen instead of ten separate apps. It runs in the browser, installs on a phone like a normal app, works offline, and syncs between my phone and PC." },
+        { h: "What it does", list: [
+          "Days and Habits: daily tasks, habit streaks and a mood check-in.",
+          "Time tracking: I log my 24 hours and tag each activity as good, neutral or waste, and as screen time or not. Charts show where my time actually goes, hour by hour and day by day.",
+          "Logs: rating progress (like chess), daily amounts (like water), fixed-length challenges with daily goals (like 75 Hard), and roadmaps for big goals like SAT prep, split into units, lessons and smaller parts as deep as needed.",
+          "Ibadah: salah tracking with prayer times, plus a zikr and amal tracker with a tap counter, Arabic text, hadith references and points to keep me consistent.",
+          "Journal: a notebook, a wishlist, and Persona, an encrypted diary about the people in my life.",
+          "Rooms: money, savings, medicine courses, deadlines with countdowns, an F1 journal, a mood jar and a task board."
+        ] },
+        { h: "How it's built", list: [
+          "One HTML file in plain JavaScript, with no frameworks and no server, hosted free on GitHub Pages.",
+          "Data lives on the device and syncs through a private GitHub Gist. A merge system combines changes from different devices instead of overwriting them, and keeps version history so I can roll back to any day.",
+          "Private journal entries are encrypted on the device with AES-GCM before they're saved anywhere.",
+          "Pixel-art design with full light and dark mode."
+        ] },
+        { h: "Why I made it", p: "I wanted to see my life clearly: how I spend my time, whether I'm keeping my habits and prayers, and how far I've come on long goals. Every feature came from something I actually needed day to day." },
+        { h: "About the screenshot", p: "It holds private journals, so the screenshot is a fresh, empty copy." }
+      ],
+      links: [{ label: "Open app", url: "https://mi-robo.github.io/Me" }, { label: "Code", url: "https://github.com/mi-robo/Me" }]
+    },
+    {
+      title: "Robo Duel", type: "app", icon: "icon-duel.png", iconBg: "#1b2636", img: "app-duel.jpg", shot: true,
+      line: "Admission prep, but it's a fight.",
+      stat: "23,916 questions, 6 subjects, 133 chapters",
+      story: [
+        { h: "Why I made it", p: "My best friend and I were preparing for admission from the same chapters and kept racing to see who finished first. So I built Robo Duel, a question bank where we can duel each other on any chapter. One of us sends a challenge, we either start together live or each play whenever we're free, and the app shows who won and where each of us slipped." },
+        { h: "The questions", p: "Real previous admission, board and textbook questions. I converted my guidebook PDFs into a database of 23,916 MCQs across 6 subjects and 133 chapters." },
+        { h: "What it does", list: [
+          "Duels: live (start together) or async (play anytime before a deadline), plus a time attack mode where the lowest total time wins.",
+          "Practice: timed exams, one question at a time with instant answers and explanations, and time attack with personal records.",
+          "Smart filters: pick a chapter, a target (medical, varsity, engineering) or a specific university's past questions.",
+          "Revision: every wrong answer and saved question gets its own revision list.",
+          "Sync: progress follows you across phone and PC, and it installs like an app."
+        ] },
+        { h: "Built with", p: "HTML, CSS, JavaScript, Firebase and GitHub Pages." }
+      ],
+      links: [{ label: "Open app", url: "https://mi-robo.github.io/Duel" }, { label: "Code", url: "https://github.com/mi-robo/Duel" }]
+    },
+    {
+      title: "Mi Robo Shelf", type: "app", icon: "icon-shelf.png", iconBg: "#16122a", img: "app-shelf.jpg", shot: true,
+      line: "Everything I watch and read, in one shelf.",
+      story: [
+        { h: "Why I made it", p: "I kept losing track of my watchlist and reading list across different apps and notes, so I built one place for all of it." },
+        { h: "What it does", list: [
+          "Six categories: Movies, Series, Manga & Co (manga, manhwa, manhua), Books, Videos and Essays. Movies and series are also tagged as Anime, Live action or Animation.",
+          "Status flow: Wanna, In progress, Completed, Reviewed, plus Dropped.",
+          "Progress tracking: a +1 button for episodes, chapters or pages, with season support for shows that are still airing.",
+          "Find: type a title and it fills in the cover, the creator and the episode or chapter count from open databases like TVMaze, MangaDex, Jikan, Open Library and Google Books. Bangla books work too.",
+          "Ratings, reviews and favorites, with monthly, yearly and all-time recaps you can share.",
+          "Book covers: books without a photo get a generated book-style cover in a color you pick."
+        ] },
+        { h: "How it's built", list: [
+          "A single-file web app with no framework, hosted free on GitHub Pages.",
+          "Your shelf is saved on your device and syncs across devices through your own private GitHub Gist, so there's no server and no account system.",
+          "It installs like a normal app on your phone and works in both light and dark mode.",
+          "A read-only link lets friends look through your shelf and copy anything they like into theirs."
+        ] },
+        { h: "Fun fact", p: "The book count in Side Quests comes live from my own shelf." }
+      ],
+      links: [{ label: "Open app", url: "https://mi-robo.github.io/Shelf" }, { label: "Code", url: "https://github.com/mi-robo/Shelf" }]
+    },
+    {
+      title: "Robomath", type: "app", icon: "icon-robomath.png", iconBg: "#0e141b", img: "app-robomath.jpg", shot: true,
+      line: "Speed math and digit memory, with daily streaks.",
+      story: [
+        { h: "What it is", p: "A speed math and number memory trainer I built to sharpen my mind with daily practice. It is built around streaks, so showing up every day matters as much as the score." },
+        { h: "What it does", list: [
+          "Math: Zetamac-style arithmetic (add, subtract, multiply, divide) in 60 or 120 second rounds. It uses a number keypad only, so I never have to tap a box to type.",
+          "Memory: digits flash on screen and I type them back. Each round adds one digit until I miss.",
+          "Profile: my daily streak, best scores for today and all time, and session counts. A year calendar shows every day I practiced.",
+          "Everything else: light and dark mode, cross-device sync with GitHub Gist, and a layout that works on phone and PC. It installs like an app from the browser."
+        ] },
+        { h: "How it's built", p: "A single HTML page with no backend. Scores live in the browser and sync through a private Gist. I wanted a math and memory app without the clutter, so I made my own." }
+      ],
+      links: [{ label: "Open app", url: "https://mi-robo.github.io/Robomath" }, { label: "Code", url: "https://github.com/mi-robo/Robomath" }]
+    },
     {
       title: "NFC business card", type: "hardware", badge: "Day 12", img: "nfc-tap.jpg", gallery: ["nfc-card.jpg"],
       line: "Tap it on a phone and this page opens.",
@@ -214,87 +309,66 @@ window.DATA = {
       ],
       build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Temperature-humidity-monitor",
       reels: [{ label: "Watch the reel", url: "https://www.instagram.com/reel/DdTAijFyDMH/" }]
-    },
-    {
-      title: "Mi Robo Shelf", type: "app", img: "app-shelf.jpg", shot: true,
-      line: "Everything I watch and read, in one shelf.",
-      story: [
-        { h: "Why I made it", p: "I kept losing track of what I had watched or read, and where I stopped." },
-        { h: "What it does", p: [
-          "Movies, series, anime, documentaries, books and manga in one place, with statuses from Wanna to Completed to Reviewed, ratings, and a progress counter for episodes and chapters.",
-          "It syncs across devices and makes a read-only link to share your shelf. Anyone can use it for their own list."
-        ] },
-        { h: "Fun fact", p: "The \"Books read\" number on this page comes live from my own shelf." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Shelf" }, { label: "Code", url: "https://github.com/mi-robo/Shelf" }]
-    },
-    {
-      title: "Robo Duel", type: "app", img: "app-duel.jpg", shot: true,
-      line: "Admission prep that feels like a game.",
-      story: [
-        { h: "Why I made it", p: "I was preparing for admission tests and wanted practice that feels like a game." },
-        { h: "What it does", p: "Two people duel live through the same chapter-wise exam, with real questions from admission guide books, and see the results at the end." },
-        { h: "How it works", p: "Firebase runs the live duels, and the app is hosted on GitHub Pages. Me and a friend use it." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Duel" }, { label: "Code", url: "https://github.com/mi-robo/Duel" }]
-    },
-    {
-      title: "Robomath", type: "app", img: "app-robomath.jpg", shot: true,
-      line: "Speed math and number memory drills.",
-      story: [
-        { h: "Why I made it", p: "To build mental math, and because I like competing with my own records." },
-        { h: "What it does", p: [
-          "A 60-second math sprint with all four operations.",
-          "A number memory drill: it flashes a number, you type it, and it jumps to the next level until you miss.",
-          "Streaks and best scores, synced across devices."
-        ] }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Robomath" }, { label: "Code", url: "https://github.com/mi-robo/Robomath" }]
-    },
-    {
-      title: "Mi Robo Me", type: "app", img: "app-me.jpg", shot: true,
-      line: "My whole life in one app.",
-      story: [
-        { h: "What it does", p: "Habits, daily tasks, a task board, journals, an F1 journal, a mood jar, money tracking and a prayer tracker with streaks." },
-        { h: "How it works", p: "Syncs across devices with a GitHub Gist token, installs on a phone, and has its own layout for phone and PC." },
-        { h: "Note", p: "It holds private journals, so the screenshot is a fresh, empty copy." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Me" }, { label: "Code", url: "https://github.com/mi-robo/Me" }]
     }
   ],
 
   trophies: [
-    { title: "IPhyC 2025", tags: ["Qualified"], line: "International Physics Competition. Passed the Qualification Round and qualified for the Semifinal, on my own preparation, no coaching. I couldn't attend because of the 250 euro fee." },
-    { title: "IYMC 2026", tags: ["Qualified"], line: "International Youth Math Challenge. Passed the Qualification Round and qualified for the Pre-Final, on my own preparation. I skipped it because of the fee." }
+    {
+      title: "IPhyC 2025", tags: ["Qualified"], line: "International Physics Competition. Qualified for the Semifinal.",
+      story: [
+        { h: "What happened", p: "I passed the Qualification Round of the International Physics Competition and qualified for the Semifinal." },
+        { h: "How I prepared", p: "Entirely on my own, with no coaching." },
+        { h: "Why it stopped there", p: "The Semifinal had a 250 euro fee, which I couldn't afford, so I couldn't attend." }
+      ]
+    },
+    {
+      title: "IYMC 2026", tags: ["Qualified"], line: "International Youth Math Challenge. Qualified for the Pre-Final.",
+      story: [
+        { h: "What happened", p: "I passed the Qualification Round of the International Youth Math Challenge and qualified for the Pre-Final." },
+        { h: "How I prepared", p: "On my own." },
+        { h: "Why it stopped there", p: "The Pre-Final had a fee, so I skipped it." }
+      ]
+    }
   ],
 
   academics: [
-    { title: "HSC GPA 5.00", line: "Dhaka College, Dhaka Board, 2025." },
-    { title: "SSC GPA 5.00", line: "Al Amin Academy School and College, Comilla Board." }
+    {
+      title: "HSC GPA 5.00", line: "Dhaka College, Dhaka Board, 2025.",
+      story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the 2025 Higher Secondary Certificate exam, at Dhaka College under the Dhaka Board." }]
+    },
+    {
+      title: "SSC GPA 5.00", line: "Al Amin Academy School and College, Comilla Board.",
+      story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the Secondary School Certificate exam, at Al Amin Academy School and College under the Comilla Board." }]
+    }
   ],
 
+  /* Events: put photos inside the story like { img: "x.jpg", cap: "caption" } */
   events: [
     {
-      title: "RoboGenesis Basic Robotics Workshop", tags: ["Completed", "With certificate"], img: "robogenesis.jpg",
-      gallery: ["robogenesis-cert.jpg", "robogenesis-code.jpg"],
-      line: "Wing Foundation Bangladesh, 8 hours.",
+      title: "RoboGenesis Basic Robotics Workshop", tags: ["Completed", "With certificate"],
+      line: "Wing Foundation Bangladesh, 8 hours. I guided my 7-member team.",
       story: [
         { h: "What it was", p: "An 8-hour basic robotics workshop by Wing Foundation Bangladesh, on 5 September 2026." },
+        { img: "robogenesis.jpg", cap: "Me at the workshop." },
         { h: "What I did", p: "We built temperature and gas sensor circuits with Arduino. I already knew the components, so I guided my 7-member team through them." },
-        { h: "The photo of the error", p: "Real life: DHT.h: No such file or directory. Even the simple ones break first." }
+        { img: "robogenesis-code.jpg", cap: "Real life: DHT.h: No such file or directory. Even the simple ones break first." },
+        { h: "The certificate", p: "A certificate of completion for the full 8 hours." },
+        { img: "robogenesis-cert.jpg", cap: "Certificate of completion." }
       ]
     },
     {
-      title: "Robo Olympiad, NWPGCL BUET Robo Carnival", tags: ["Participated", "With certificate"], img: "olympiad.jpg",
-      gallery: ["olympiad-cert.jpg", "olympiad-robots.jpg"],
+      title: "Robo Olympiad, NWPGCL BUET Robo Carnival", tags: ["Participated", "With certificate"],
       line: "BUET Robotics Society, February 2026. Where it all started.",
       story: [
-        { h: "What it was", p: "The Robo Olympiad at the NWPGCL BUET Robo Carnival 2026, organized by BUET Robotics Society, held 5 and 6 February 2026 on the BUET campus." },
-        { h: "Why it matters", p: "This is where my robotics interest began. The full story is in \"Why robotics\" at the top." }
+        { h: "What it was", p: "The Robo Olympiad at the NWPGCL BUET Robo Carnival 2026, organized by BUET Robotics Society, held on 5 and 6 February 2026 on the BUET campus." },
+        { img: "olympiad.jpg", cap: "Me at the Carnival, in glorious low resolution." },
+        { h: "Why it matters", p: "This is where my robotics interest began. The full story is in \"Why robotics\" at the top of the page." },
+        { img: "olympiad-robots.jpg", cap: "Robots lined up on the judging table." },
+        { img: "olympiad-cert.jpg", cap: "Certificate of participation." }
       ]
     },
     {
-      title: "PCB Design Workshop", tags: ["Participated"], art: "pcb",
+      title: "PCB Design Workshop", tags: ["Participated"],
       line: "IEEE RAS IUT SBC, on Zoom. Learning PCB design in EasyEDA.",
       story: [{ h: "What it was", p: "A beginner PCB design workshop by IEEE RAS IUT SBC, run on Zoom, using EasyEDA." }]
     }
@@ -305,22 +379,38 @@ window.DATA = {
     { t: "Start a space to share what I explore.", sub: "Done: Omi's Journey, where I document challenges, experiments and whatever I'm trying next.", done: true },
     { t: "Build a mini drone.", sub: "Small, lightweight and easy to craft, something anyone could build at home." },
     { t: "Build a go-kart.", sub: "Because I love cars, and one day I want to drive something I built myself." },
-    { t: "Explore at least 15 different fields.", sub: "Life is too big to spend on just one thing." },
-    { t: "Help 100 curious minds get into robotics.", sub: "One beginner at a time, so nobody has to figure it out alone like I did.", progress: 100 },
+    { t: "Explore at least 15 different fields.", sub: "Life is too big to spend on just one thing.", progress: 15, count: "fields" },
+    { t: "Help 100 curious minds get into robotics.", sub: "One beginner at a time, so nobody has to figure it out alone like I did.", progress: 100, count: "helped" },
     { t: "Make one medical test more affordable and efficient.", sub: "Just one to start. My family knows how much these tests cost." },
     { t: "Turn Mi Robo into a nonprofit.", sub: "Free robotics education for kids, free resources for anyone who's curious, and competitions that light the spark I found at the Carnival." }
   ],
 
+  /* Sudoku numbers: update these by hand when they change */
+  sudoku: { solved: 97, points: 117932 },
+
   side: [
-    { title: "Chess", art: "chess", live: "chess", line: "Live chess.com rating. Still climbing.",
-      story: [{ h: "How I play", p: "I play on chess.com as omistore. Italian Game as White, Caro-Kann as Black." }],
+    { title: "Chess", art: "chess", live: "chess", line: "Rated on chess.com, still climbing.",
+      story: [
+        { h: "How it started", p: "I started playing on chess.com in June 2026, and the rating above updates itself from my account." },
+        { h: "How I play", p: "Italian Game as White, Caro-Kann as Black. My routine is puzzles, one rapid game, and then going back through that game to see where it went wrong." },
+        { h: "Next target", p: "1000 rapid." }
+      ],
       links: [{ label: "My chess.com", url: "https://www.chess.com/member/omistore" }] },
-    { title: "Sudoku", art: "sudoku", line: "Peak streak of 120 days.",
-      story: [{ h: "The streak", p: "Solving since April 2026, with a peak streak of 120 days on Sudoku.coach." }] },
-    { title: "Reading", img: "books.jpg", live: "books", line: "Bangla fiction, English literature and Biggan Chinta.",
-      story: [{ h: "What I read", p: "Bangla fiction, English literature and Biggan Chinta. Every book I finish goes on my Mi Robo Shelf." }],
+    { title: "Sudoku", art: "sudoku", live: "sudoku", line: "Solving on Sudoku.coach, still going.",
+      story: [
+        { h: "How it started", p: "I found sudoku in Biggan Chinta magazine in April 2026, then learned the advanced techniques from YouTube." },
+        { h: "Where I am", p: "I solve on Sudoku.coach. The numbers above are puzzles solved and points earned there, and they keep going up. My longest streak was 120 days." }
+      ] },
+    { title: "Reading", art: "books", live: "books", line: "Bangla fiction, English literature and Biggan Chinta.",
+      story: [
+        { h: "What I read", p: "Bangla fiction, English literature and Biggan Chinta." },
+        { h: "The counter", p: "Every book I finish goes on my Mi Robo Shelf, my own app, and the number above counts itself from there." }
+      ],
       links: [{ label: "See my shelf", url: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757" }] },
-    { title: "Cycling", img: "cycle.jpg", line: "I ride in the rain too." }
+    { title: "Cycling", img: "cycle.jpg", line: "I ride in the rain too.",
+      story: [
+        { h: "The ride", p: "My teal cycle and I go out even when it rains." }
+      ] }
   ],
 
   footer: "Mi Robo, Dhaka, Bangladesh"
@@ -490,16 +580,19 @@ window.DATA = {
 
   /* ---------- Highlights ---------- */
   .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; margin: 2.2rem 0 0; }
+  .highlights .hl:first-child { grid-column: 1 / -1; }
   .hl {
-    position: relative; display: block; text-decoration: none; padding: 0.85rem 0.9rem 0.9rem;
-    background: var(--board-deep); border: 3px solid var(--line); box-shadow: var(--shadow);
+    position: relative; display: flex; flex-direction: column; text-decoration: none; padding: 0.85rem 0.95rem 0.95rem;
+    background: var(--board-deep); border: 3px solid var(--line); box-shadow: var(--shadow); min-height: 8.2rem;
   }
   a.hl:hover { border-color: var(--gold); }
-  .hl strong { display: block; font-family: var(--head); font-weight: 400; font-size: 2.9rem; line-height: 0.9; color: var(--pixel); }
-  .hl span { display: block; margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.3; color: var(--silk-dim); }
-  .hl em { display: block; margin-top: 0.35rem; font-style: normal; font-family: var(--label); font-size: 0.62rem; color: var(--gold); line-height: 1.5; }
-  .dot { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; align-items: center; gap: 0.3rem; font-family: var(--label); font-size: 0.58rem; color: var(--mint); }
-  .dot::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--mint); animation: livep 1.4s steps(2) infinite; }
+  .hl .k { font-family: var(--head); font-size: 1.55rem; line-height: 1; color: var(--gold); padding-right: 1.6rem; }
+  .hl .k small { display: block; margin-top: 0.2rem; font-family: var(--label); font-size: 0.56rem; color: var(--silk-dim); }
+  .hl strong { display: block; margin-top: auto; padding-top: 0.5rem; font-family: var(--head); font-weight: 400; font-size: 3.1rem; line-height: 0.85; color: var(--pixel); text-shadow: 3px 3px 0 var(--board-dark); }
+  .hl em { display: block; min-height: 2.7em; margin-top: 0.5rem; font-style: normal; font-family: var(--body); font-size: 0.88rem; color: var(--silk-dim); line-height: 1.35; }
+  .dot { position: absolute; top: 0.75rem; right: 0.75rem; display: flex; align-items: center; gap: 0.35rem; font-family: var(--label); font-size: 0.56rem; color: var(--mint); }
+  .dot::before { content: ""; width: 0.55rem; height: 0.55rem; background: var(--mint); animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 0.35; box-shadow: 0 0 0 0 rgba(127,224,168,0); } 50% { opacity: 1; box-shadow: 0 0 10px 2px rgba(127,224,168,0.55); } }
   @keyframes livep { 50% { opacity: 0.15; } }
 
   /* ---------- Sections ---------- */
@@ -525,6 +618,10 @@ window.DATA = {
   .thumb { position: relative; aspect-ratio: 4 / 3; background: var(--oled); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 3px solid var(--board-dark); }
   .thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb.shot img { object-position: top; }
+  .thumb.icon img { object-fit: contain; padding: 14%; image-rendering: pixelated; }
+  .titlebar { display: flex; align-items: center; gap: 0.8rem; margin: 0.4rem 0 0.4rem; }
+  .titlebar img { width: 3.4rem; height: 3.4rem; image-rendering: pixelated; border: 3px solid var(--line); flex: none; }
+  .titlebar h3 { margin: 0; }
   .ph { display: flex; gap: 0.6rem; }
   .ph i { width: 0.9rem; height: 1.8rem; background: var(--pixel); display: block; box-shadow: 0 0 12px rgba(191,243,255,.5); }
   .thumb .tags { position: absolute; top: 0.5rem; left: 0.5rem; right: 0.5rem; }
@@ -534,6 +631,10 @@ window.DATA = {
   .stats { display: flex; gap: 1.1rem; margin-top: 0.35rem; }
   .stats b { display: block; font-family: var(--head); font-weight: 400; font-size: 2rem; line-height: 0.9; color: var(--pixel); }
   .stats small { font-size: 0.78rem; color: var(--silk-dim); }
+  .bigstats { display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; margin-top: 0.6rem; }
+  .bigstats b { display: block; font-family: var(--head); font-weight: 400; font-size: 2.9rem; line-height: 0.85; color: var(--pixel); text-shadow: 3px 3px 0 var(--board-dark); }
+  .bigstats small { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem; font-size: 0.8rem; color: var(--gold); font-weight: 600; }
+  .bigstats .dot { position: static; }
   .weekly { margin-top: 0.35rem; font-family: var(--label); font-size: 0.6rem; color: var(--gold); line-height: 1.5; }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -555,6 +656,13 @@ window.DATA = {
   .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
   .row { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 0.85rem 0.95rem; background: var(--panel); border: 3px solid var(--line); box-shadow: var(--shadow); }
   .row svg { width: 2.2rem; height: 2.2rem; }
+  button.row { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  button.row:hover { border-color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--board-dark); }
+  button.row:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--board-dark); }
+  .row .more { display: inline-block; margin-top: 0.45rem; font-family: var(--label); font-size: 0.6rem; color: var(--gold); }
+  .fig { margin: 1rem 0 0.4rem; }
+  .fig img { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: var(--oled); border: 3px solid var(--line); }
+  .fig figcaption { margin-top: 0.4rem; font-size: 0.85rem; color: var(--silk-dim); text-align: center; }
   .row .t { font-family: var(--head); font-size: 1.65rem; line-height: 1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
 
   /* Delusions */
@@ -569,11 +677,15 @@ window.DATA = {
   .bar { margin-top: 0.55rem; height: 0.9rem; background: var(--oled); border: 2px solid var(--silk); position: relative; }
   .bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--mint) 0 8px, #5aa86f 8px 10px); }
   .bar-label { margin-top: 0.3rem; font-family: var(--label); font-size: 0.62rem; color: var(--mint); }
+  .fields { margin-top: 0.5rem; }
   .loading { margin-top: 1rem; font-family: var(--label); font-size: 0.78rem; color: var(--gold); }
   .loading::after { content: "_"; animation: livep 1s steps(2) infinite; }
 
   /* Say hi */
   .hi { background: var(--panel); border: 3px solid var(--gold); box-shadow: var(--shadow); padding: 1.2rem 1.1rem; }
+  .hi { display: grid; gap: 1.2rem; align-items: center; }
+  .hi-photo { width: 100%; max-width: 15rem; aspect-ratio: 1; object-fit: cover; object-position: center 30%; border: 3px solid var(--line); box-shadow: var(--shadow); display: block; }
+  @media (min-width: 640px) { .hi { grid-template-columns: 13rem minmax(0, 1fr); } }
   .mails { display: grid; gap: 0.8rem; margin: 0.4rem 0 1.2rem; }
   .mails small { display: block; font-family: var(--label); font-size: 0.62rem; color: var(--silk-dim); }
   .mails a { font-family: var(--head); font-size: clamp(1.5rem, 6vw, 2rem); color: var(--gold); word-break: break-all; line-height: 1.05; }
@@ -591,7 +703,9 @@ window.DATA = {
   .sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.7rem 0.9rem; background: var(--board-dark); flex: none; }
   .sheet-top .tags { flex: 1; }
   .x { flex: none; width: 2.4rem; height: 2.4rem; cursor: pointer; border: 0; font-family: var(--label); font-size: 0.9rem; background: var(--coral); color: #2b0d05; box-shadow: inset -3px -3px 0 #c4553b, inset 3px 3px 0 #ffb4a1; }
-  .sheet-body { overflow-y: auto; padding: 1rem 1.1rem 1.5rem; }
+  .sheet-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 1rem 1.1rem 1.5rem; }
+  dialog.sheet { overscroll-behavior: contain; }
+  html.locked, html.locked body { overflow: hidden; }
   .media { border: 3px solid var(--line); background: var(--oled); margin-bottom: 0.6rem; }
   .media img { display: block; width: 100%; max-height: 52vh; object-fit: contain; background: var(--oled); }
   .media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
@@ -605,6 +719,9 @@ window.DATA = {
   .sheet .txt p { color: #d6e3df; }
   .sheet .txt p + p { margin-top: 0.55rem; }
   .sheet .lead { color: var(--silk-dim); }
+  .plist { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  .plist li { position: relative; padding-left: 1.2rem; color: #d6e3df; }
+  .plist li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; background: var(--gold); }
   .sheet .actions { margin-top: 1.3rem; }
   .ratings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.8rem; }
   .ratings div { background: var(--panel); border: 3px solid var(--line); padding: 0.55rem 0.7rem; }
@@ -615,15 +732,14 @@ window.DATA = {
   @media (min-width: 640px) {
     .wrap { padding: 0 1.6rem; }
     .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 980px) {
     .hero { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3.8rem; padding-top: 3rem; }
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .highlights .hl:first-child { grid-column: span 2; }
+    .highlights { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .highlights .hl:first-child { grid-column: auto; }
     .rows.two { grid-template-columns: 1fr 1fr; }
     .dreams { grid-template-columns: 1fr 1fr; }
     dialog.sheet { margin: auto; border: 4px solid var(--gold); box-shadow: 10px 10px 0 var(--board-dark); }
@@ -767,6 +883,14 @@ window.DATA = {
       tr.forEach(function (q) { s += '<line x1="' + q[0] + '" y1="' + q[1] + '" x2="' + q[2] + '" y2="' + q[3] + '" stroke="#e3b341" stroke-width="3"/>'; });
       [[70, 30], [140, 60], [20, 90], [150, 40], [40, 10], [40, 110], [120, 75]].forEach(function (p) { s += '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 5) + '" width="10" height="10" fill="#f6d27a"/><rect x="' + (p[0] - 2) + '" y="' + (p[1] - 2) + '" width="4" height="4" fill="#0f5a3a"/>'; });
       s += '<rect x="56" y="44" width="48" height="32" fill="#05070a"/>' + eyesSvg(80, 60, "#bff3ff").replace(/height="28"/g, 'height="16"').replace(/y="46"/g, 'y="52"');
+    } else if (kind === "books") {
+      s += '<rect width="160" height="120" fill="#16122a"/>';
+      s += '<rect x="30" y="14" width="100" height="96" fill="#6b3a1e"/><rect x="36" y="20" width="88" height="84" fill="#2a160c"/>';
+      s += '<rect x="36" y="60" width="88" height="6" fill="#a8683a"/><rect x="30" y="104" width="100" height="6" fill="#a8683a"/>';
+      var cols = ["#e05a5a", "#3f8fe0", "#e3b341", "#2fbf85", "#9b5bff", "#ff6fa8", "#bff3ff", "#ff8a3d"], xx = 40;
+      cols.forEach(function (c, i) { var w = i % 3 ? 9 : 11, h = 30 + (i * 7) % 10; s += '<rect x="' + xx + '" y="' + (60 - h) + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; xx += w + 1; });
+      xx = 40; ["#2fbf85", "#ff8a3d", "#3f8fe0", "#e3b341", "#e05a5a", "#9b5bff"].forEach(function (c, i) { var w = 10, h = 28 + (i * 5) % 9; s += '<rect x="' + xx + '" y="' + (104 - h) + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; xx += w + 2; });
+      s += '<rect x="108" y="84" width="14" height="20" fill="#05070a"/><rect x="110" y="88" width="3" height="7" fill="#bff3ff"/><rect x="116" y="88" width="3" height="7" fill="#bff3ff"/>';
     } else if (kind === "hi") {
       s += '<rect width="160" height="120" fill="#05070a"/>' + eyesSvg(80, 52, "#e3b341") + t(80, 100, "HI", 20, "#e3b341");
     }
@@ -800,18 +924,24 @@ window.DATA = {
 
   (function books() {
     if (!D.shelfGist) return;
-    var k = "mr-books-v1", c = cacheGet(k, 60 * 60000);
+    var k = "mr-books-v2", c = cacheGet(k, 30 * 60000);
     if (c != null) { live.books = c; return; }
-    fetch("https://api.github.com/gists/" + D.shelfGist).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
-      var f = g.files && g.files["omishelf.json"]; if (!f) throw 0;
-      return f.truncated ? fetch(f.raw_url).then(function (r) { return r.text(); }) : f.content;
-    }).then(function (txt) {
+    function count(txt) {
       var arr = JSON.parse(txt || "[]");
-      var n = (Array.isArray(arr) ? arr : []).filter(function (i) {
+      return (Array.isArray(arr) ? arr : []).filter(function (i) {
         return i && i.title && !i.deleted && i.cat === "book" && (i.status === "completed" || i.status === "reviewed");
       }).length;
-      live.books = n; cacheSet(k, n); fire();
-    }).catch(function () {});
+    }
+    var raw = "https://gist.githubusercontent.com/" + (D.shelfOwner || "mi-robo") + "/" + D.shelfGist + "/raw/omishelf.json?t=" + Math.floor(Date.now() / 600000);
+    fetch(raw).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .catch(function () {
+        return fetch("https://api.github.com/gists/" + D.shelfGist).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) {
+          var f = g.files && g.files["omishelf.json"]; if (!f) throw 0;
+          return f.truncated ? fetch(f.raw_url).then(function (r) { return r.text(); }) : f.content;
+        });
+      })
+      .then(function (txt) { live.books = count(txt); cacheSet(k, live.books); fire(); })
+      .catch(function () {});
   })();
 
   (function youtube() {
@@ -839,23 +969,17 @@ window.DATA = {
   var built = D.made.filter(function (i) { return i.type !== "writing"; }).length;
   var won = D.trophies.filter(function (t) { return (t.tags || []).indexOf("Won") > -1; }).length;
   var HL = [
-    { v: function () { return fmt(followers("mirobo")); }, l: "people following Mi Robo", href: "#mirobo", isLive: function () { return !!live.yt.mirobo; } },
-    { v: function () { return built; }, l: "things I've built", href: "#made" },
-    { v: function () { return D.peopleHelped; }, l: "beginners I'm helping into robotics", href: "#delusions" },
-    { v: function () { return fmt(followers("journey")); }, l: "people following Omi's Journey", href: "#journey", isLive: function () { return !!live.yt.journey; } },
-    { v: function () { return won; }, l: "trophies won", sub: won ? "" : "Not yet. Working on it.", href: "#trophies" },
-    { v: function () { return live.chess && (live.chess.rapid || live.chess.blitz) || 750; }, l: "chess.com rapid, still climbing", href: "#side", isLive: function () { return !!live.chess; } },
-    { v: function () { return live.books != null ? live.books : D.booksBackup; }, l: "books read, and counting", sub: "Tracked on Mi Robo Shelf, my app. See the list", subHref: D.shelfLink, href: "#side", isLive: function () { return live.books != null; } }
+    { k: "Mi Robo Followers", sub: "Across YouTube, Instagram and TikTok.", v: function () { return fmt(followers("mirobo")); }, href: "#mirobo", isLive: function () { return !!live.yt.mirobo; } },
+    { k: "Build Counter", sub: "Personal projects I've built so far.", v: function () { return built; }, href: "#made" },
+    { k: "Beginners Helped", sub: "People I've helped get into robotics.", v: function () { return D.peopleHelped; }, href: "#delusions" },
+    { k: "Omi's Journey Followers", sub: "Across YouTube and Instagram.", v: function () { return fmt(followers("journey")); }, href: "#journey", isLive: function () { return !!live.yt.journey; } },
+    { k: "Trophies Won", sub: won ? "Real ones. Shiny." : "Not yet. Working on it.", v: function () { return won; }, href: "#trophies" }
   ];
   HL.forEach(function (h) {
     var box = ext(el("a", "hl"), h.href);
-    var dot = el("i", "dot"), num = el("strong"), lab = el("span", "", h.l);
-    box.appendChild(dot); box.appendChild(num); box.appendChild(lab);
-    if (h.sub) {
-      var em = el("em", "", h.sub);
-      if (h.subHref) { em.style.cursor = "pointer"; em.addEventListener("click", function (e) { e.preventDefault(); window.open(h.subHref, "_blank", "noopener"); }); }
-      box.appendChild(em);
-    }
+    var dot = el("i", "dot"), key = el("span", "k", h.k), num = el("strong");
+    box.appendChild(dot); box.appendChild(key); box.appendChild(num);
+    box.appendChild(el("em", "", h.sub || ""));
     onLive(function () { num.textContent = h.v(); dot.textContent = h.isLive && h.isLive() ? "LIVE" : ""; });
     $("highlights").appendChild(box);
   });
@@ -894,7 +1018,8 @@ window.DATA = {
       img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(item.art ? artNode(item.art) : ph(), img); };
       var old = box.querySelector(".ph,img,svg"); if (old) box.replaceChild(img, old); else box.insertBefore(img, box.firstChild);
     }
-    if (item.img) setImg(item.img);
+    if (item.icon) { box.classList.add("icon"); box.style.background = item.iconBg || "var(--oled)"; setImg(item.icon); }
+    else if (item.img) setImg(item.img);
     else if (item.art) box.appendChild(artNode(item.art));
     else { box.appendChild(ph()); if (item.github) readmeImage(item.github, setImg); }
     return box;
@@ -909,8 +1034,18 @@ window.DATA = {
     var b = el("div", "body");
     b.appendChild(el("span", "title", item.title));
     if (item.line) b.appendChild(el("span", "line", item.line));
-    if (item.live === "chess") { var lc = el("span", "weekly"); b.appendChild(lc); onLive(function () { lc.textContent = live.chess ? "Rapid " + (live.chess.rapid || "-") + " right now" : ""; }); }
-    if (item.live === "books") { var lb = el("span", "weekly"); b.appendChild(lb); onLive(function () { lb.textContent = (live.books != null ? live.books : D.booksBackup) + " books read so far"; }); }
+    if (item.stat) b.appendChild(el("span", "weekly", item.stat));
+    if (item.live) {
+      var bs = el("div", "bigstats");
+      function stat(v, l, isLive) { var w = el("div"), n = el("b", "", v), lab = el("small", "", l); w.appendChild(n); if (isLive) { var dt = el("i", "dot", "LIVE"); lab.appendChild(dt); } w.appendChild(lab); return w; }
+      onLive(function () {
+        bs.textContent = "";
+        if (item.live === "chess") bs.appendChild(stat(live.chess && (live.chess.rapid || live.chess.blitz) || 750, "chess.com rapid", !!live.chess));
+        if (item.live === "books") bs.appendChild(stat(live.books != null ? live.books : D.booksBackup, "books read", live.books != null));
+        if (item.live === "sudoku") { bs.appendChild(stat(fmt(D.sudoku.solved), "puzzles solved")); bs.appendChild(stat(fmt(D.sudoku.points), "points")); }
+      });
+      b.appendChild(bs);
+    }
     c.appendChild(b);
     c.addEventListener("click", function () { openSheet(item); });
     return c;
@@ -929,7 +1064,9 @@ window.DATA = {
   function pixelIcon(kind) {
     var ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg");
     s.setAttribute("viewBox", "0 0 8 8"); s.setAttribute("shape-rendering", "crispEdges"); s.setAttribute("aria-hidden", "true");
-    s.innerHTML = kind === "cup"
+    s.innerHTML = kind === "flag"
+      ? '<rect x="1" y="0" width="1" height="8" fill="#f2f0e6"/><rect x="2" y="0" width="5" height="1" fill="#ff8a6b"/><rect x="2" y="1" width="4" height="1" fill="#ff8a6b"/><rect x="2" y="2" width="5" height="1" fill="#ff8a6b"/><rect x="2" y="3" width="4" height="1" fill="#ff8a6b"/><rect x="0" y="7" width="4" height="1" fill="#f2f0e6"/>'
+      : kind === "cup"
       ? '<rect x="1" y="0" width="6" height="1" fill="#f6d27a"/><rect x="1" y="1" width="6" height="3" fill="#e3b341"/><rect x="0" y="1" width="1" height="2" fill="#e3b341"/><rect x="7" y="1" width="1" height="2" fill="#e3b341"/><rect x="3" y="4" width="2" height="2" fill="#a37d1a"/><rect x="2" y="6" width="4" height="2" fill="#e3b341"/>'
       : '<rect x="1" y="1" width="6" height="7" fill="#bff3ff"/><rect x="0" y="0" width="8" height="2" fill="#7fe0a8"/><rect x="2" y="3" width="4" height="1" fill="#0f3b3a"/><rect x="2" y="5" width="3" height="1" fill="#0f3b3a"/>';
     return s;
@@ -937,11 +1074,15 @@ window.DATA = {
   function rows(items, icon, two) {
     var ul = el("ul", "rows" + (two ? " two" : ""));
     items.forEach(function (it) {
-      var li = el("li", "row"); li.appendChild(pixelIcon(icon));
+      var li = el("li"), open = !!(it.story || it.text);
+      var row = el(open ? "button" : "div", "row" + (open ? " click" : ""));
+      if (open) { row.type = "button"; row.addEventListener("click", function () { openSheet(it); }); }
+      row.appendChild(pixelIcon(icon));
       var d = el("div"), t = el("div", "t"); t.appendChild(el("span", "", it.title));
       var tg = tagList(it); Array.prototype.slice.call(tg.childNodes).forEach(function (n) { t.appendChild(n); });
       d.appendChild(t); if (it.line) d.appendChild(el("p", "line", it.line));
-      li.appendChild(d); ul.appendChild(li);
+      if (open) d.appendChild(el("span", "more", "Read more >"));
+      row.appendChild(d); li.appendChild(row); ul.appendChild(li);
     });
     return ul;
   }
@@ -965,7 +1106,7 @@ window.DATA = {
       onLive(function () {
         var d = p === "youtube" ? yt(key) : info;
         fb.textContent = fmt(d.followers); vb.textContent = fmt(d.videos);
-        wk.textContent = p === "youtube" ? (live.yt[key] ? "Live count" : "") : "Weekly update. For the live count, tap the link :P";
+        wk.textContent = p === "youtube" && live.yt[key] ? "Live count, straight from YouTube" : "Weekly update. For the live count, " + verb.toLowerCase() + " this icon :P";
       });
       a.appendChild(b); g.appendChild(a);
     });
@@ -990,7 +1131,7 @@ window.DATA = {
 
   var s2 = section("journey", "Omi's Journey", D.notes.journey);
   var about2 = el("button", "btn alt", "About the channel"); about2.type = "button";
-  about2.addEventListener("click", function () { openSheet({ title: "Omi's Journey", art: "oj-yt", story: D.aboutJourney, links: [{ label: "YouTube", url: D.channels.journey.youtube.url }, { label: "Instagram", url: D.channels.journey.instagram.url }] }); });
+  about2.addEventListener("click", function () { openSheet({ title: "Omi's Journey", art: "oj-yt", story: D.aboutJourney, links: [].concat(D.journeyFavorite ? [D.journeyFavorite] : [], [{ label: "YouTube", url: D.channels.journey.youtube.url }, { label: "Instagram", url: D.channels.journey.instagram.url }]) }); });
   s2.querySelector(".head").appendChild(about2);
   channelCards("journey", s2);
 
@@ -1022,7 +1163,7 @@ window.DATA = {
   s5.appendChild(rows(D.academics, "book", true));
 
   var s6 = section("events", "Events, Courses & Workshops", D.notes.events);
-  var g6 = el("div", "grid"); D.events.forEach(function (it) { g6.appendChild(card(it)); }); s6.appendChild(g6);
+  s6.appendChild(rows(D.events, "flag", false));
 
   /* ---------- Delusions ---------- */
   var s7 = section("delusions", "The Delusions I Have", D.notes.delusions);
@@ -1031,9 +1172,13 @@ window.DATA = {
     var li = el("li", "dream" + (d.done ? " done" : "")), bx = el("span", "box", d.done ? "✓" : "");
     var tx = el("div"); tx.appendChild(el("div", "t", d.t)); if (d.sub) tx.appendChild(el("p", "s", d.sub));
     if (d.progress) {
-      var pct = Math.min(100, Math.round(D.peopleHelped / d.progress * 100));
+      var have = d.count === "fields" ? (D.fieldsExplored || []).length : D.peopleHelped;
+      var pct = Math.min(100, Math.round(have / d.progress * 100));
       var bar = el("div", "bar"), fill = el("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
-      tx.appendChild(bar); tx.appendChild(el("p", "bar-label", D.peopleHelped + " / " + d.progress + " so far"));
+      tx.appendChild(bar); tx.appendChild(el("p", "bar-label", have + " / " + d.progress + " so far"));
+      if (d.count === "fields") {
+        var fl2 = el("div", "tags fields"); (D.fieldsExplored || []).forEach(function (f) { fl2.appendChild(el("span", "tag mint", f)); }); tx.appendChild(fl2);
+      }
     }
     li.appendChild(bx); li.appendChild(tx); dl.appendChild(li);
   });
@@ -1045,11 +1190,12 @@ window.DATA = {
 
   /* ---------- Say hi ---------- */
   var s9 = section("hi", "Say hi", D.notes.hi);
-  var hi = el("div", "hi"), mails = el("div", "mails");
+  var hi = el("div", "hi"), hiText = el("div"), mails = el("div", "mails");
+  if (D.hiPhoto) { var hp = el("img", "hi-photo"); hp.src = D.hiPhoto; hp.alt = "Omi smiling in a parts shop"; hp.loading = "lazy"; hi.appendChild(hp); }
   D.emails.forEach(function (m) { var d = el("div"); d.appendChild(el("small", "", m.label)); var a = el("a", "", m.email); a.href = "mailto:" + m.email; d.appendChild(a); mails.appendChild(d); });
-  hi.appendChild(mails);
+  hiText.appendChild(mails);
   var la = el("div", "actions"); D.links.forEach(function (l) { la.appendChild(ext(el("a", "btn alt", l.label), l.url)); });
-  hi.appendChild(la); s9.appendChild(hi);
+  hiText.appendChild(la); hi.appendChild(hiText); s9.appendChild(hi);
 
   /* Chips follow the section on screen (moves only the chip bar) */
   if ("IntersectionObserver" in window) {
@@ -1073,7 +1219,8 @@ window.DATA = {
   function openSheet(it) {
     body.textContent = "";
     var tg = $("sheetTags"); tg.textContent = ""; var t2 = tagList(it); Array.prototype.slice.call(t2.childNodes).forEach(function (n) { tg.appendChild(n); });
-    var imgs = [].concat(it.img ? [it.img] : [], it.gallery || []);
+    var inline = (it.story || []).some(function (s) { return s.img; });
+    var imgs = inline ? [] : [].concat(it.img ? [it.img] : [], it.gallery || []);
     var embed = it.youtube ? ytEmbed(it.youtube) : "";
     if (embed) {
       var m0 = el("div", "media"), f = el("iframe"); f.src = embed; f.title = it.title; f.allow = "encrypted-media; picture-in-picture"; f.allowFullscreen = true; m0.appendChild(f); body.appendChild(m0);
@@ -1089,16 +1236,20 @@ window.DATA = {
         });
         body.appendChild(strip);
       }
-    } else if (it.art) {
+    } else if (it.art && !inline) {
       var ma = el("div", "media art"); ma.appendChild(artNode(it.art)); body.appendChild(ma);
     }
-    var h = el("h3", "", it.title); h.id = "sheetTitle"; body.appendChild(h);
+    var h = el("h3", "", it.title); h.id = "sheetTitle";
+    if (it.icon) { var tb = el("div", "titlebar"), ic = el("img"); ic.src = it.icon; ic.alt = ""; ic.style.background = it.iconBg || ""; tb.appendChild(ic); tb.appendChild(h); body.appendChild(tb); }
+    else body.appendChild(h);
     if (it.line) body.appendChild(el("p", "lead", it.line));
     if (it.type === "app") body.appendChild(el("p", "ainote", D.aiNote));
     var tx = el("div", "txt");
     (it.story || []).forEach(function (s) {
-      tx.appendChild(el("h4", "", s.h));
-      (Array.isArray(s.p) ? s.p : [s.p]).forEach(function (p) { tx.appendChild(el("p", "", p)); });
+      if (s.img) { var fg = el("figure", "fig"), fi = el("img"); fi.src = s.img; fi.alt = s.cap || ""; fi.loading = "lazy"; fg.appendChild(fi); if (s.cap) fg.appendChild(el("figcaption", "", s.cap)); tx.appendChild(fg); return; }
+      if (s.h) tx.appendChild(el("h4", "", s.h));
+      if (s.p) (Array.isArray(s.p) ? s.p : [s.p]).forEach(function (p) { tx.appendChild(el("p", "", p)); });
+      if (s.list) { var ul = el("ul", "plist"); s.list.forEach(function (x) { ul.appendChild(el("li", "", x)); }); tx.appendChild(ul); }
     });
     (it.text || []).forEach(function (p) { tx.appendChild(el("p", "", p)); });
     body.appendChild(tx);
@@ -1117,6 +1268,7 @@ window.DATA = {
     if (it.youtube) acts.appendChild(ext(el("a", "btn alt", "Full video"), it.youtube));
     (it.links || []).forEach(function (l, i) { acts.appendChild(ext(el("a", (!it.build && i === 0) ? "btn" : "btn alt", l.label), l.url)); });
     if (acts.childNodes.length) body.appendChild(acts);
+    document.documentElement.classList.add("locked");
     if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
     body.scrollTop = 0;
   }
@@ -1124,6 +1276,7 @@ window.DATA = {
   $("sheetX").addEventListener("click", closeSheet);
   sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(); });
   sheet.addEventListener("cancel", function () { var f = body.querySelector("iframe"); if (f) f.src = "about:blank"; });
+  sheet.addEventListener("close", function () { document.documentElement.classList.remove("locked"); });
   $("whyBtn").addEventListener("click", function () { openSheet({ title: "Why robotics", img: D.whyRobotics.img, text: D.whyRobotics.text }); });
 
   /* ---------- Robot face ---------- */
