@@ -113,6 +113,7 @@ window.DATA = {
     journey: "Where I try new things, set silly challenges, and beat my own records.",
     made: "Things I made. Some of them even work (somehow).",
     trophies: "The \"sort of\" is doing a lot of work here.",
+    trophiesEarly: "Plus a pile of school recitation prizes through Class 8 that never came with a certificate.",
     academics: "Grades, schools and the boring-but-important bits.",
     events: "Rooms I showed up to learn in and left knowing more (my favorite kind of room).",
     delusions: "Dreams too big for me right now. Watch me cross them off anyway.",
@@ -314,7 +315,17 @@ window.DATA = {
 
   trophies: [
     {
-      title: "IPhyC 2025", tags: ["Qualified"], line: "International Physics Competition 2025. Passed the Qualification Round; qualified for the Semi-Final.",
+      title: "IYMC", tags: ["2026", "Qualified"], line: "International Youth Math Challenge 2026. Passed the Qualification Round; qualified for the Pre-Final.",
+      story: [
+        { h: "What happened", p: "The International Youth Math Challenge is an online mathematics competition for students worldwide. I passed its Qualification Round in the Youth age group and qualified for the Pre-Final, results announced on 12 October 2026." },
+        { h: "How I prepared", p: "On my own again, the same way as IPhyC. A year later, a different subject, the same result." },
+        { h: "Why it stopped there", p: "The Pre-Final came with a fee my family couldn't afford, so for the second time I stopped one round short because of money, not a question." },
+        { h: "Check it yourself", p: "Enter this ID on IYMC's official verification page: PR-2026-104598AE70E0" }
+      ],
+      links: [{ label: "Check on iymc.info", url: "https://iymc.info/verify" }]
+    },
+    {
+      title: "IPhyC", tags: ["2025", "Qualified"], line: "International Physics Competition 2025. Passed the Qualification Round; qualified for the Semi-Final.",
       story: [
         { h: "What happened", p: "The International Physics Competition is an online olympiad open to students worldwide. I passed its Qualification Round in the Youth age group and earned a place in the Semi-Final, results announced on 16 February 2026." },
         { h: "How I prepared", p: "Entirely on my own. No coaching, no mentor, no one checking my work. Just me, the problems and whatever I could find to learn from." },
@@ -323,15 +334,42 @@ window.DATA = {
       ],
       links: [{ label: "Check on iphyc.org", url: "https://www.iphyc.org/verify" }]
     },
+    /* Add a photo inside any story like { img: "file.jpg", cap: "caption" } */
     {
-      title: "IYMC 2026", tags: ["Qualified"], line: "International Youth Math Challenge 2026. Passed the Qualification Round; qualified for the Pre-Final.",
-      story: [
-        { h: "What happened", p: "The International Youth Math Challenge is an online mathematics competition for students worldwide. I passed its Qualification Round in the Youth age group and qualified for the Pre-Final, results announced on 12 October 2026." },
-        { h: "How I prepared", p: "On my own again, the same way as IPhyC. A year later, a different subject, the same result." },
-        { h: "Why it stopped there", p: "The Pre-Final came with a fee my family couldn't afford, so for the second time I stopped one round short because of money, not a question." },
-        { h: "Check it yourself", p: "Enter this ID on IYMC's official verification page: PR-2026-104598AE70E0" }
-      ],
-      links: [{ label: "Check on iymc.info", url: "https://iymc.info/verify" }]
+      title: "Merit Scholarship", tags: ["2018", "Scholarship", "With certificate"],
+      line: "Merit Scholarship Exam, Association of Model Institutions, Chandpur. Class 6.",
+      story: [{ h: "What happened", p: "Sat the Class 6 merit scholarship exam organised by the Association of Model Institutions, Chandpur, and was awarded a scholarship in the A+ grade." },
+        { img: "cert-merit-2018.jpg", cap: "Certificate, 2018." }]
+    },
+    {
+      title: "Islamic Education Society Merit Exam", tags: ["2017", "Scholarship", "With certificate"],
+      line: "Islamic Education Society, Dhaka. Class 4, Chattogram division.",
+      story: [{ h: "What happened", p: "Took the Islamic Education Society's 2017 merit exam from Al Amin Academy, Chandpur, and was awarded a scholarship in the General grade." },
+        { img: "cert-ies-2017.jpg", cap: "Certificate, 2017." }]
+    },
+    {
+      title: "Merit Scholarship", tags: ["2015", "Scholarship", "With certificate"],
+      line: "Association of Model Institutions, Chandpur. Class 3.",
+      story: [{ h: "What happened", p: "Sat the Class 3 merit scholarship exam and was awarded a scholarship in the A+ grade." },
+        { img: "cert-merit-2015.jpg", cap: "Certificate, 2015." }]
+    },
+    {
+      title: "Merit Scholarship", tags: ["2014", "Scholarship", "With certificate"],
+      line: "Association of Model Institutions, Chandpur. Class 2.",
+      story: [{ h: "What happened", p: "Sat the Class 2 merit scholarship exam and was awarded a scholarship in the A+ grade." },
+        { img: "cert-merit-2014.jpg", cap: "Certificate, 2014." }]
+    },
+    {
+      title: "Recitation, Lions Club", tags: ["2014", "2nd place", "With certificate"],
+      line: "Shaheed Day and International Mother Language Day competition, Lions Club of Chandpur Rupali. Class 2.",
+      story: [{ h: "What happened", p: "Competed in recitation in the primary division of the Lions Club of Chandpur Rupali's competition for Shaheed Day and International Mother Language Day, and placed 2nd." },
+        { img: "cert-lions-2014.jpg", cap: "Certificate, 2014." }]
+    },
+    {
+      title: "Recitation, Sorolipi Natyadol", tags: ["2014", "3rd place", "With certificate"],
+      line: "Sorolipi Natyadol anniversary competition, Chandpur. Class 2.",
+      story: [{ h: "What happened", p: "Competed in recitation at Sorolipi Natyadol's anniversary drawing, handwriting and recitation competition on 24 March 2014, and placed 3rd." },
+        { img: "cert-sorolipi-2014.jpg", cap: "Certificate, 2014." }]
     }
   ],
 
@@ -343,6 +381,19 @@ window.DATA = {
     {
       title: "SSC GPA 5.00", line: "Al Amin Academy School and College, Comilla Board.",
       story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the Secondary School Certificate exam, at Al Amin Academy School and College under the Comilla Board." }]
+    },
+    {
+      title: "JSC 2020", tags: ["Passed", "No exam held"], line: "Al Amin Academy, Chandpur, Comilla Board. The COVID year.",
+      story: [
+        { h: "Result", p: "The 2020 JSC exam was cancelled because of COVID-19. Every registered student passed and got a certificate without a GPA, so mine says I passed, with no grade to show." },
+        { img: "cert-jsc-2020.jpg", cap: "Certificate, 2020." }
+      ]
+    },
+    {
+      title: "PEC GPA 5.00", line: "Primary Education Completion Exam 2017, Al Amin Academy, Chandpur.",
+      story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the national Primary Education Completion Exam." },
+        { img: "pec-result.jpg", cap: "My PEC result." },
+        { img: "cert-pec-2017.jpg", cap: "Certificate, 2017." }]
     }
   ],
 
@@ -377,6 +428,25 @@ window.DATA = {
       story: [
         { h: "What it was", p: "A beginner PCB design workshop by IEEE RAS IUT SBC, run on Zoom, using EasyEDA. It was part of iTest Bangladesh's PCB Design Workshop & Contest 2026." },
         { img: "pcb-cert.jpg", cap: "Certificate of participation. I joined the workshop and registered for the contest, but didn't submit a design." }
+      ]
+    },
+    {
+      title: "Computer Office Application (360 hours)", tags: ["Completed", "Grade A+", "With certificate"],
+      line: "National Skill Standard Basic, Bangladesh Technical Education Board. 2022.",
+      story: [
+        { h: "What it was", p: "A 6-month, 360-hour government-certified course in Computer Office Application at the Computer and Information Technical Training Center, Chandpur (January to June 2022 session)." },
+        { h: "Result", p: "Passed the July 2022 board exam with Grade A+." },
+        { img: "cert-computer-2022.jpg", cap: "Certificate, 2022." }
+      ]
+    },
+    {
+      title: "Drawing and Recitation Training", tags: ["Completed", "A+", "With certificate"],
+      line: "Bangladesh Shishu Academy, Chandpur (Ministry of Women and Children Affairs). 2013 to 2014.",
+      story: [
+        { h: "What it was", p: "Two separate two-year training courses, one in drawing and one in recitation." },
+        { h: "Result", p: "A+ in the 2014 final exams of both courses." },
+        { img: "cert-shishu-drawing.jpg", cap: "Drawing certificate, 2014." },
+        { img: "cert-shishu-recitation.jpg", cap: "Recitation certificate, 2014." }
       ]
     }
   ],
@@ -663,6 +733,7 @@ window.DATA = {
   .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
   .row { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; padding: 0.85rem 0.95rem; background: var(--panel); border: 3px solid var(--line); box-shadow: var(--shadow); }
   .row svg { width: 2.2rem; height: 2.2rem; }
+  .rows-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--silk-dim); }
   button.row { width: 100%; text-align: left; cursor: pointer; font: inherit; color: inherit; }
   button.row:hover { border-color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--board-dark); }
   button.row:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--board-dark); }
@@ -999,7 +1070,7 @@ window.DATA = {
     if (item.status === "ongoing") w.appendChild(el("span", "tag cyan", "Ongoing"));
     if (item.badge) w.appendChild(el("span", "tag plain", item.badge));
     (item.tags || []).forEach(function (t) {
-      var c = /won/i.test(t) ? "" : /qualif/i.test(t) ? "mint" : /certif|complet/i.test(t) ? "cyan" : /ongoing/i.test(t) ? "coral" : "plain";
+      var c = /won|place|scholar/i.test(t) ? "" : /qualif/i.test(t) ? "mint" : /certif|complet/i.test(t) ? "cyan" : /ongoing/i.test(t) ? "coral" : "plain";
       w.appendChild(el("span", "tag " + c, t));
     });
     return w;
@@ -1079,8 +1150,8 @@ window.DATA = {
       : '<rect x="1" y="1" width="6" height="7" fill="#bff3ff"/><rect x="0" y="0" width="8" height="2" fill="#7fe0a8"/><rect x="2" y="3" width="4" height="1" fill="#0f3b3a"/><rect x="2" y="5" width="3" height="1" fill="#0f3b3a"/>';
     return s;
   }
-  function rows(items, icon, two) {
-    var ul = el("ul", "rows" + (two ? " two" : ""));
+  function rowList(items, icon, cls) {
+    var ul = el("ul", "rows" + cls);
     items.forEach(function (it) {
       var li = el("li"), open = !!(it.story || it.text);
       var row = el(open ? "button" : "div", "row" + (open ? " click" : ""));
@@ -1093,6 +1164,11 @@ window.DATA = {
       row.appendChild(d); li.appendChild(row); ul.appendChild(li);
     });
     return ul;
+  }
+  function rows(items, icon, two, note) {
+    var w = el("div"); w.appendChild(rowList(items, icon, two ? " two" : ""));
+    if (note) w.appendChild(el("p", "rows-note", note));
+    return w;
   }
 
   /* ---------- Channel sections ---------- */
@@ -1165,7 +1241,7 @@ window.DATA = {
 
   /* ---------- Trophies, academics, events ---------- */
   var s4 = section("trophies", "Trophies (sort of)", D.notes.trophies);
-  s4.appendChild(rows(D.trophies, "cup", true));
+  s4.appendChild(rows(D.trophies, "cup", true, D.notes.trophiesEarly));
 
   var s5 = section("academics", "Academics", D.notes.academics);
   s5.appendChild(rows(D.academics, "book", true));
