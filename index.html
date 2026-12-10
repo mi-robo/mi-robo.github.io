@@ -48,7 +48,7 @@ window.DATA = {
   bangla: "শিখছি, বানাচ্ছি, দেখাচ্ছি।",
   birthday: "2007-12-13",
   peopleHelped: 16,
-  fieldsExplored: ["Video editing", "Cycling", "Robotics", "Chess", "Sudoku"],
+  fieldsExplored: ["Video editing", "Cycling", "Robotics", "Chess", "Sudoku", "Speedcubing"],
   hiPhoto: "hi.jpg",
 
   emails: [
@@ -486,6 +486,15 @@ window.DATA = {
       story: [
         { h: "How it started", p: "I found sudoku in Biggan Chinta magazine in April 2026, then learned the advanced techniques from YouTube." },
         { h: "Where I am", p: "I solve on Sudoku.coach. The numbers above are puzzles solved and points earned there, and they keep going up. My longest streak was 120 days." }
+      ] },
+    { title: "Speedcubing", art: "cube", live: "cube", line: "Sub-10 once. No video. Trust me bro.",
+      story: [
+        { h: "How it started", p: "In Class 7 I watched a friend solve a Rubik's cube and thought it was the coolest thing ever. I already had one lying around, so I started messing with it. I figured out one side on my own, but never the whole thing." },
+        { h: "Fast fingers, zero solves", p: "What I did get was speed. My fingers moved so fast that my friends were impressed, while I solved absolutely nothing." },
+        { h: "The first solve", p: "Then the cube broke. The new one came with the formula inside, so I followed it and solved the whole thing for the first time. That feeling was unreal. I was already fast, so I got hooked." },
+        { h: "Sub-10", p: "I kept chasing my own times until I hit a sub-10, a 9-point-something. Nobody recorded it, so you'll have to trust me on this one :P" },
+        { h: "Then it got boring", p: "My town had no competitions, and I didn't even know what the world record was. There was no one to race but myself." },
+        { h: "Still cubing", p: "I never really quit. I still pick it up whenever I feel like it, because it's fun." }
       ] },
     { title: "Reading", art: "books", live: "books", line: "Bangla fiction, English literature and Biggan Chinta.",
       story: [
@@ -965,6 +974,24 @@ window.DATA = {
         var w = l % 3 ? 1 : 2.5;
         s += '<rect x="' + (26 + l * 12 - w / 2) + '" y="10" width="' + w + '" height="99" fill="#0f3b3a"/><rect x="26" y="' + (10 + l * 11 - w / 2) + '" width="108" height="' + w + '" fill="#0f3b3a"/>';
       }
+    } else if (kind === "cube") {
+      s += '<rect width="160" height="120" fill="#141a2e"/>';
+      for (var q = 0; q < 160; q += 20) s += '<rect x="' + q + '" y="0" width="10" height="120" fill="rgba(255,255,255,0.025)"/>';
+      var C = { w: "#f4f4f4", y: "#ffd23a", r: "#e0453a", o: "#ff8a1f", b: "#2f7be0", g: "#2fbf6a" };
+      var front = ["rgb", "ywo", "gry"], top = ["wwy", "bwr", "wgw"], side = ["obo", "goo", "byb"];
+      var X0 = 38, Y0 = 46, S = 20, D2 = 9;
+      for (var fr = 0; fr < 3; fr++) for (var fc = 0; fc < 3; fc++) s += '<rect x="' + (X0 + fc * S + 1) + '" y="' + (Y0 + fr * S + 1) + '" width="' + (S - 2) + '" height="' + (S - 2) + '" fill="' + C[front[fr][fc]] + '"/>';
+      for (var tr2 = 0; tr2 < 3; tr2++) for (var tc = 0; tc < 3; tc++) {
+        var oy = Y0 - (3 - tr2) * D2, ox = X0 + (3 - tr2) * D2 + tc * S;
+        s += '<polygon shape-rendering="auto" points="' + (ox + 1) + ',' + (oy + D2 - 1) + ' ' + (ox + S - 1) + ',' + (oy + D2 - 1) + ' ' + (ox + S + D2 - 2) + ',' + (oy + 1) + ' ' + (ox + D2) + ',' + (oy + 1) + '" fill="' + C[top[tr2][tc]] + '"/>';
+      }
+      for (var sr = 0; sr < 3; sr++) for (var sc = 0; sc < 3; sc++) {
+        var bx = X0 + 3 * S + sc * D2, by = Y0 + sr * S - sc * D2;
+        s += '<polygon shape-rendering="auto" points="' + (bx + 1) + ',' + (by + 1) + ' ' + (bx + D2 - 1) + ',' + (by - D2 + 2) + ' ' + (bx + D2 - 1) + ',' + (by + S - D2 - 1) + ' ' + (bx + 1) + ',' + (by + S - 1) + '" fill="' + C[side[sr][sc]] + '"/>';
+      }
+      s += '<rect x="' + (X0 - 2) + '" y="' + (Y0 - 2) + '" width="' + (3 * S + 3) + '" height="' + (3 * S + 3) + '" fill="none" stroke="#05070a" stroke-width="2"/>';
+      s += '<rect x="' + (X0 + S + 1) + '" y="' + (Y0 + S + 1) + '" width="' + (S - 2) + '" height="' + (S - 2) + '" fill="#05070a"/><rect x="' + (X0 + S + 5) + '" y="' + (Y0 + S + 5) + '" width="3" height="8" fill="#bff3ff"/><rect x="' + (X0 + S + 12) + '" y="' + (Y0 + S + 5) + '" width="3" height="8" fill="#bff3ff"/>';
+      s += t(124, 114, "SUB-10", 14, "#e3b341");
     } else if (kind === "pcb") {
       s += '<rect width="160" height="120" fill="#0f5a3a"/>';
       var tr = [[10, 30, 70, 30], [70, 30, 70, 60], [70, 60, 140, 60], [20, 90, 100, 90], [100, 90, 100, 40], [100, 40, 150, 40], [40, 10, 40, 110], [120, 75, 120, 115]];
@@ -1130,6 +1157,7 @@ window.DATA = {
         bs.textContent = "";
         if (item.live === "chess") bs.appendChild(stat(live.chess && (live.chess.rapid || live.chess.blitz) || 750, "chess.com rapid", !!live.chess));
         if (item.live === "books") bs.appendChild(stat(live.books != null ? live.books : D.booksBackup, "books read", live.books != null));
+        if (item.live === "cube") bs.appendChild(stat("sub-10", "old best, unrecorded"));
         if (item.live === "sudoku") { bs.appendChild(stat(fmt(D.sudoku.solved), "puzzles solved")); bs.appendChild(stat(fmt(D.sudoku.points), "points")); }
       });
       b.appendChild(bs);
