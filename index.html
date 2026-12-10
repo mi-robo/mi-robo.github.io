@@ -977,21 +977,29 @@ window.DATA = {
     } else if (kind === "cube") {
       s += '<rect width="160" height="120" fill="#141a2e"/>';
       for (var q = 0; q < 160; q += 20) s += '<rect x="' + q + '" y="0" width="10" height="120" fill="rgba(255,255,255,0.025)"/>';
-      var C = { w: "#f4f4f4", y: "#ffd23a", r: "#e0453a", o: "#ff8a1f", b: "#2f7be0", g: "#2fbf6a" };
-      var front = ["rgb", "ywo", "gry"], top = ["wwy", "bwr", "wgw"], side = ["obo", "goo", "byb"];
-      var X0 = 38, Y0 = 46, S = 20, D2 = 9;
-      for (var fr = 0; fr < 3; fr++) for (var fc = 0; fc < 3; fc++) s += '<rect x="' + (X0 + fc * S + 1) + '" y="' + (Y0 + fr * S + 1) + '" width="' + (S - 2) + '" height="' + (S - 2) + '" fill="' + C[front[fr][fc]] + '"/>';
-      for (var tr2 = 0; tr2 < 3; tr2++) for (var tc = 0; tc < 3; tc++) {
-        var oy = Y0 - (3 - tr2) * D2, ox = X0 + (3 - tr2) * D2 + tc * S;
-        s += '<polygon shape-rendering="auto" points="' + (ox + 1) + ',' + (oy + D2 - 1) + ' ' + (ox + S - 1) + ',' + (oy + D2 - 1) + ' ' + (ox + S + D2 - 2) + ',' + (oy + 1) + ' ' + (ox + D2) + ',' + (oy + 1) + '" fill="' + C[top[tr2][tc]] + '"/>';
-      }
-      for (var sr = 0; sr < 3; sr++) for (var sc = 0; sc < 3; sc++) {
-        var bx = X0 + 3 * S + sc * D2, by = Y0 + sr * S - sc * D2;
-        s += '<polygon shape-rendering="auto" points="' + (bx + 1) + ',' + (by + 1) + ' ' + (bx + D2 - 1) + ',' + (by - D2 + 2) + ' ' + (bx + D2 - 1) + ',' + (by + S - D2 - 1) + ' ' + (bx + 1) + ',' + (by + S - 1) + '" fill="' + C[side[sr][sc]] + '"/>';
-      }
-      s += '<rect x="' + (X0 - 2) + '" y="' + (Y0 - 2) + '" width="' + (3 * S + 3) + '" height="' + (3 * S + 3) + '" fill="none" stroke="#05070a" stroke-width="2"/>';
-      s += '<rect x="' + (X0 + S + 1) + '" y="' + (Y0 + S + 1) + '" width="' + (S - 2) + '" height="' + (S - 2) + '" fill="#05070a"/><rect x="' + (X0 + S + 5) + '" y="' + (Y0 + S + 5) + '" width="3" height="8" fill="#bff3ff"/><rect x="' + (X0 + S + 12) + '" y="' + (Y0 + S + 5) + '" width="3" height="8" fill="#bff3ff"/>';
-      s += t(124, 114, "SUB-10", 14, "#e3b341");
+      s += '<ellipse cx="80" cy="108" rx="40" ry="6" fill="rgba(0,0,0,0.35)" shape-rendering="auto"/>';
+      var cz = 15, ox = 80, oy = 57;
+      var P = function (x, y, z) { return [ox + (x - y) * cz * 0.866, oy + (x + y) * cz * 0.5 - z * cz]; };
+      var F = {
+        top: function (u, v) { return P(u, v, 3); },
+        right: function (u, v) { return P(3, u, 3 - v); },
+        left: function (u, v) { return P(u, 3, 3 - v); }
+      };
+      var quad = function (f, u0, v0, u1, v1, fill) {
+        var pts = [f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)].map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+        return '<polygon shape-rendering="auto" points="' + pts + '" fill="' + fill + '"/>';
+      };
+      var colors = {
+        top: [["#f4f4f4", "#f4f4f4", "#ffd23a"], ["#f4f4f4", "#f4f4f4", "#f4f4f4"], ["#f4f4f4", "#ffd23a", "#f4f4f4"]],
+        left: [["#2fbf6a", "#2fbf6a", "#2f7be0"], ["#2fbf6a", "#05070a", "#2fbf6a"], ["#2fbf6a", "#2fbf6a", "#2fbf6a"]],
+        right: [["#d93b30", "#d93b30", "#d93b30"], ["#ff8a1f", "#d93b30", "#d93b30"], ["#d93b30", "#d93b30", "#ff8a1f"]]
+      };
+      ["top", "left", "right"].forEach(function (k) {
+        s += quad(F[k], -0.04, -0.04, 3.04, 3.04, "#05070a");
+        for (var r = 0; r < 3; r++) for (var c2 = 0; c2 < 3; c2++) s += quad(F[k], c2 + 0.1, r + 0.1, c2 + 0.9, r + 0.9, colors[k][r][c2]);
+      });
+      s += quad(F.left, 0, 0, 3, 3, "rgba(0,0,0,0.08)") + quad(F.right, 0, 0, 3, 3, "rgba(0,0,0,0.22)");
+      s += quad(F.left, 1.22, 1.24, 1.42, 1.76, "#bff3ff") + quad(F.left, 1.58, 1.24, 1.78, 1.76, "#bff3ff");
     } else if (kind === "pcb") {
       s += '<rect width="160" height="120" fill="#0f5a3a"/>';
       var tr = [[10, 30, 70, 30], [70, 30, 70, 60], [70, 60, 140, 60], [20, 90, 100, 90], [100, 90, 100, 40], [100, 40, 150, 40], [40, 10, 40, 110], [120, 75, 120, 115]];
