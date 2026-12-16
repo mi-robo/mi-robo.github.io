@@ -424,7 +424,7 @@ window.DATA = {
       ]
     },
     {
-      title: "PCB Design Workshop", art: "pcb", tags: ["Participated", "With certificate"],
+      title: "PCB Design Workshop", img: "pcb-cert.jpg", certThumb: true, art: "pcb", tags: ["Participated", "With certificate"],
       line: "IEEE RAS IUT SBC, on Zoom. Learning PCB design in EasyEDA.",
       story: [
         { h: "What it was", p: "A beginner PCB design workshop by IEEE RAS IUT SBC, run on Zoom, using EasyEDA. It was part of iTest Bangladesh's PCB Design Workshop & Contest 2026." },
@@ -432,7 +432,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Computer Office Application (360 hours)", art: "pc", tags: ["Completed", "Grade A+", "With certificate"],
+      title: "Computer Office Application (360 hours)", img: "cert-computer-2022.jpg", certThumb: true, art: "pc", tags: ["Completed", "Grade A+", "With certificate"],
       line: "National Skill Standard Basic, Bangladesh Technical Education Board. 2022.",
       story: [
         { h: "What it was", p: "A 6-month, 360-hour government-certified course in Computer Office Application at the Computer and Information Technical Training Center, Chandpur (January to June 2022 session)." },
@@ -441,7 +441,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Drawing Training", art: "palette", tags: ["Completed", "A+", "With certificate"],
+      title: "Drawing Training", img: "cert-shishu-drawing.jpg", certThumb: true, art: "palette", tags: ["Completed", "A+", "With certificate"],
       line: "Bangladesh Shishu Academy, Chandpur (Ministry of Women and Children Affairs). 2013 to 2014.",
       story: [
         { h: "What it was", p: "A two-year training course in drawing." },
@@ -450,7 +450,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Recitation Training", art: "mic", tags: ["Completed", "A+", "With certificate"],
+      title: "Recitation Training", img: "cert-shishu-recitation.jpg", certThumb: true, art: "mic", tags: ["Completed", "A+", "With certificate"],
       line: "Bangladesh Shishu Academy, Chandpur (Ministry of Women and Children Affairs). 2013 to 2014.",
       story: [
         { h: "What it was", p: "A two-year training course in recitation." },
@@ -736,7 +736,7 @@ window.DATA = {
   .card.dream.done .title { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--coral); color: var(--silk-dim); }
   .card.dream .bar-label { margin: 0.3rem 0 0; font-size: 0.8rem; color: var(--silk-dim); }
   .card .tag { max-width: 100%; overflow-wrap: anywhere; }
-  .card .title, .card .line { overflow-wrap: anywhere; hyphens: auto; }
+  .card .title, .card .line { overflow-wrap: break-word; }
   @media (max-width: 560px) {
     .grid .card .title { font-size: 1.3rem; }
     .grid .card .line { font-size: 0.84rem; }
@@ -761,6 +761,8 @@ window.DATA = {
   .thumb { position: relative; aspect-ratio: 4 / 3; background: var(--oled); display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 3px solid var(--board-dark); }
   .thumb img, .thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb.shot img { object-position: top; }
+  .thumb.certthumb { background: #2a2438; }
+  .thumb.certthumb img { object-fit: contain; padding: 2.1rem 0.8rem 0.6rem; filter: drop-shadow(3px 3px 0 #05070a); }
   .thumb.icon img { object-fit: contain; padding: 14%; image-rendering: pixelated; }
   .titlebar { display: flex; align-items: center; gap: 0.8rem; margin: 0.4rem 0 0.4rem; }
   .titlebar img { width: 3.4rem; height: 3.4rem; image-rendering: pixelated; border: 3px solid var(--line); flex: none; }
@@ -974,7 +976,21 @@ window.DATA = {
     return out;
   }
   function eyesSvg(cx, cy, c) { return '<rect x="' + (cx - 22) + '" y="' + (cy - 14) + '" width="12" height="28" fill="' + c + '"/><rect x="' + (cx + 10) + '" y="' + (cy - 14) + '" width="12" height="28" fill="' + c + '"/>'; }
+  function hubArt(key) {
+    var j = key === "journey", bg = j ? "#1f1630" : "#05070a", acc = j ? "#e3b341" : "#bff3ff", frame = j ? "#a37d1a" : "#e3b341";
+    var s = '<svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet">';
+    var t = function (x, y, txt, size, fill, fit) { return '<text x="' + x + '" y="' + y + '" font-family="\'Jersey 10\', \'Chakra Petch\', sans-serif" font-size="' + size + '" fill="' + fill + '" text-anchor="middle"' + (fit ? ' textLength="' + fit + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + txt + '</text>'; };
+    s += '<rect x="-400" y="-400" width="1040" height="935" fill="' + bg + '"/>';
+    for (var x = -400; x < 640; x += 24) s += '<rect x="' + x + '" y="-400" width="12" height="935" fill="rgba(255,255,255,0.025)"/>';
+    s += '<rect x="18" y="24" width="112" height="84" fill="' + frame + '"/><rect x="24" y="30" width="100" height="72" fill="#000"/>';
+    s += '<rect x="54" y="48" width="14" height="34" fill="' + acc + '"/><rect x="80" y="48" width="14" height="34" fill="' + acc + '"/>';
+    s += '<rect x="24" y="30" width="100" height="72" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>';
+    if (j) s += t(186, 60, "OMI'S", 30, "#f6d27a", 62) + t(186, 88, "JOURNEY", 26, "#f6d27a", 86) + t(186, 106, "SELF-IMPROVEMENT", 9, "rgba(246,210,122,0.7)", 86);
+    else s += t(186, 62, "MI", 34, "#bff3ff", 34) + t(186, 92, "ROBO", 34, "#bff3ff", 74) + t(186, 108, "BANGLA ROBOTICS", 9, "rgba(191,243,255,0.7)", 80);
+    return s + "</svg>";
+  }
   function art(kind, a, b) {
+    if (kind === "hub") return hubArt(a);
     var s = '<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">';
     var t = function (x, y, txt, size, fill, anchor) { return '<text x="' + x + '" y="' + y + '" font-family="\'Jersey 10\', \'Chakra Petch\', sans-serif" font-size="' + size + '" fill="' + fill + '" text-anchor="' + (anchor || "middle") + '">' + txt + '</text>'; };
     if (kind === "yt" || kind === "oj-yt") {
@@ -1040,13 +1056,17 @@ window.DATA = {
       s += quad(F.left, 0, 0, 3, 3, "rgba(0,0,0,0.08)") + quad(F.right, 0, 0, 3, 3, "rgba(0,0,0,0.22)");
       s += quad(F.left, 1.22, 1.24, 1.42, 1.76, "#bff3ff") + quad(F.left, 1.58, 1.24, 1.78, 1.76, "#bff3ff");
     } else if (kind === "run") {
-      s += '<rect width="160" height="120" fill="#1a1430"/>';
-      s += '<rect x="0" y="92" width="160" height="28" fill="#b5523b"/><rect x="0" y="92" width="160" height="3" fill="#f2f0e6"/><rect x="0" y="106" width="160" height="2" fill="rgba(242,240,230,.6)"/>';
-      for (var sl = 0; sl < 4; sl++) s += '<rect x="' + (14 + sl * 6) + '" y="' + (40 + sl * 12) + '" width="' + (22 - sl * 3) + '" height="3" fill="rgba(191,243,255,.35)"/>';
-      var RUN = ["....###....", "....###....", "....###....", "..######...", ".#.####.#..", "#..####..#.", "...####....", "...#..##...", "..#....#...", ".#......#..", "#........##"];
-      s += px(RUN, 58, 24, 6, "#05070a") + px(RUN, 56, 22, 6, "#bff3ff");
-      s += '<rect x="80" y="28" width="3" height="5" fill="#05070a"/><rect x="86" y="28" width="3" height="5" fill="#05070a"/>';
-      s += t(134, 40, "5K", 26, "#e3b341");
+      s += '<rect width="160" height="120" fill="#16203a"/>';
+      s += '<rect x="0" y="96" width="160" height="24" fill="#b5523b"/><rect x="0" y="96" width="160" height="2" fill="#f2f0e6"/><rect x="0" y="108" width="160" height="2" fill="rgba(242,240,230,.5)"/>';
+      [[8, 58, 26], [4, 68, 32], [10, 78, 22]].forEach(function (m) { s += '<rect x="' + m[0] + '" y="' + m[1] + '" width="' + m[2] + '" height="3" fill="rgba(191,243,255,.4)"/>'; });
+      s += '<rect x="40" y="88" width="98" height="8" fill="#f2f0e6"/><rect x="40" y="94" width="98" height="3" fill="#9a988f"/>';
+      s += '<polygon points="42,88 42,56 56,50 68,60 80,54 116,70 132,76 138,88" fill="#3f8fe0"/>';
+      s += '<polygon points="42,88 42,74 64,74 82,88" fill="#2f6bc0"/>';
+      s += '<rect x="38" y="54" width="8" height="16" fill="#e3b341"/>';
+      s += '<polygon points="56,80 104,68 110,72 60,86" fill="#e3b341"/>';
+      [[76, 58], [86, 62], [96, 66]].forEach(function (l) { s += '<rect x="' + l[0] + '" y="' + l[1] + '" width="8" height="3" fill="#f2f0e6"/>'; });
+      s += '<rect x="114" y="76" width="4" height="7" fill="#05070a"/><rect x="122" y="78" width="4" height="7" fill="#05070a"/>';
+      s += '<rect x="112" y="16" width="38" height="30" fill="#f2f0e6"/><rect x="115" y="19" width="3" height="3" fill="#9a988f"/><rect x="144" y="19" width="3" height="3" fill="#9a988f"/>' + t(131, 42, "5K", 24, "#c4553b");
     } else if (kind === "math") {
       s += '<rect width="160" height="120" fill="#6b3a1e"/><rect x="8" y="8" width="144" height="104" fill="#163b2e"/>';
       s += t(52, 76, "π", 58, "#f2f0e6") + t(112, 46, "Σx²", 22, "#bff3ff") + t(116, 80, "√2", 22, "#f6d27a") + t(112, 104, "a+b", 16, "rgba(242,240,230,.6)");
@@ -1114,14 +1134,6 @@ window.DATA = {
       var HEART = [".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."];
       s += px(HEART, 56, 24, 9, "#05070a") + px(HEART, 53, 21, 9, "#ff6fa8");
       s += '<rect x="74" y="44" width="7" height="16" fill="#05070a"/><rect x="88" y="44" width="7" height="16" fill="#05070a"/>';
-    } else if (kind === "hub") {
-      var j = a === "journey";
-      s += '<rect width="160" height="120" fill="' + (j ? "#1f1630" : "#05070a") + '"/>';
-      for (var hx = 0; hx < 160; hx += 20) s += '<rect x="' + hx + '" y="0" width="10" height="120" fill="rgba(255,255,255,0.025)"/>';
-      s += eyesSvg(80, 42, j ? "#e3b341" : "#bff3ff") + t(80, 86, j ? "OMI'S JOURNEY" : "MI ROBO", j ? 15 : 20, j ? "#f6d27a" : "#bff3ff");
-      var tiles = j ? [["#e62117", "yt"], ["#e1306c", "ig"]] : [["#e62117", "yt"], ["#e1306c", "ig"], ["#25f4ee", "tt"]];
-      var tw = 16, tg2 = 8, tx0 = 80 - (tiles.length * tw + (tiles.length - 1) * tg2) / 2;
-      tiles.forEach(function (tl, i) { var xx2 = tx0 + i * (tw + tg2); s += '<rect x="' + xx2 + '" y="96" width="' + tw + '" height="12" fill="' + tl[0] + '"/>'; if (tl[1] === "yt") s += '<polygon points="' + (xx2 + 6) + ',99 ' + (xx2 + 6) + ',105 ' + (xx2 + 11) + ',102" fill="#fff"/>'; });
     } else if (kind === "pcb") {
       s += '<rect width="160" height="120" fill="#0f5a3a"/>';
       var tr = [[10, 30, 70, 30], [70, 30, 70, 60], [70, 60, 140, 60], [20, 90, 100, 90], [100, 90, 100, 40], [100, 40, 150, 40], [40, 10, 40, 110], [120, 75, 120, 115]];
@@ -1256,7 +1268,7 @@ window.DATA = {
     }).catch(function () {});
   }
   function thumb(item) {
-    var box = el("div", "thumb" + (item.shot ? " shot" : ""));
+    var box = el("div", "thumb" + (item.shot ? " shot" : "") + (item.certThumb ? " certthumb" : ""));
     function ph() { var p = el("div", "ph"); p.appendChild(el("i")); p.appendChild(el("i")); return p; }
     function setImg(src) {
       var img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
