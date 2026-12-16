@@ -360,7 +360,7 @@ window.DATA = {
         { img: "cert-ssc-2023.jpg", cap: "Certificate, 2023." }]
     },
     {
-      title: "JSC", art: "cert", artA: "JSC", artB: "PASS", tags: ["2020", "Passed", "No exam held", "With certificate"], line: "Al Amin Academy, Chandpur, Comilla Board. The COVID year.",
+      title: "JSC", art: "cert", artA: "JSC", artB: "NO EXAM", tags: ["2020", "Passed", "No exam held", "With certificate"], line: "Al Amin Academy, Chandpur, Comilla Board. The COVID year.",
       story: [
         { h: "Result", p: "The 2020 JSC exam was cancelled because of COVID-19. Every registered student passed and got a certificate without a GPA, so mine says I passed, with no grade to show." },
         { img: "cert-jsc-2020.jpg", cap: "Certificate, 2020." }
@@ -729,6 +729,11 @@ window.DATA = {
   .plat:hover { border-color: var(--gold); }
   .rows-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--silk-dim); }
   /* Delusion cards */
+  .grid.dreams { grid-template-columns: minmax(0, 1fr); }
+  .card.dream { flex-direction: row; }
+  .card.dream .thumb { flex: 0 0 38%; aspect-ratio: auto; min-height: 9.5rem; border-bottom: 0; border-right: 3px solid var(--board-dark); }
+  .card.dream .body { flex: 1 1 auto; min-width: 0; align-content: center; }
+  @media (min-width: 760px) { .grid.dreams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card.dream { cursor: default; }
   .card.dream:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
   .card.dream .title { font-size: 1.4rem; line-height: 1.05; }
@@ -742,6 +747,8 @@ window.DATA = {
     .grid .card .line { font-size: 0.84rem; }
     .grid .card .body { padding: 0.65rem 0.7rem 0.8rem; }
     .card.feature .title { font-size: 1.9rem; }
+    .grid .card .thumb .tags { top: 0.3rem; left: 0.3rem; right: 0.3rem; gap: 0.2rem; }
+    .grid .card .thumb .tag { font-size: 0.5rem; padding: 0.1rem 0.3rem; }
   }
   @media (min-width: 760px) {
     .card.feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
@@ -1086,7 +1093,8 @@ window.DATA = {
     } else if (kind === "cert") {
       s += '<rect width="160" height="120" fill="#16122a"/>';
       s += '<rect x="22" y="14" width="120" height="96" fill="#05070a"/><rect x="18" y="10" width="120" height="96" fill="#f2f0e6"/><rect x="24" y="16" width="108" height="84" fill="none" stroke="#a37d1a" stroke-width="2"/>';
-      s += t(78, 40, a || "", 18, "#0f3b3a") + t(78, 78, b || "", 34, "#0f3b3a");
+      var bb = b || "", longB = bb.length > 5;
+      s += t(78, 40, a || "", 18, "#0f3b3a") + (longB ? t(78, 76, bb, 26, "#0f3b3a").replace("<text ", '<text textLength="92" lengthAdjust="spacingAndGlyphs" ') : t(78, 78, bb, 34, "#0f3b3a"));
       s += '<circle cx="118" cy="92" r="11" fill="#c4553b" shape-rendering="auto"/><polygon points="110,100 106,116 113,111 118,116 116,101" fill="#c4553b"/>';
     } else if (kind === "medal") {
       s += '<rect width="160" height="120" fill="#102a3a"/>';
@@ -1439,11 +1447,14 @@ window.DATA = {
 
   /* ---------- Delusions ---------- */
   var s7 = section("delusions", "The Delusions I Have", D.notes.delusions);
-  var g7 = el("div", "grid");
+  var g7 = el("div", "grid dreams");
   D.delusions.forEach(function (d) {
     var c = el("div", "card dream" + (d.done ? " done" : "")), th = el("div", "thumb");
     var have = d.count === "fields" ? (D.fieldsExplored || []).length : d.count === "helped" ? D.peopleHelped : 0;
-    th.appendChild(d.count ? artNode("dots", { total: d.progress, lit: have }, d.count) : artNode(d.art || "hi", d.artA));
+    var dsv = d.count ? artNode("dots", { total: d.progress, lit: have }, d.count) : artNode(d.art || "hi", d.artA);
+    dsv.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    var r0 = dsv.querySelector("rect"); if (r0) th.style.background = r0.getAttribute("fill");
+    th.appendChild(dsv);
     var tg = el("div", "tags"); tg.appendChild(el("span", "tag " + (d.done ? "mint" : "cyan"), d.done ? "Done" : "Delusion"));
     th.appendChild(tg); c.appendChild(th);
     var b = el("div", "body"); b.appendChild(el("span", "title", d.t)); if (d.sub) b.appendChild(el("span", "line", d.sub));
