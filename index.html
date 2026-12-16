@@ -48,7 +48,7 @@ window.DATA = {
   bangla: "শিখছি, বানাচ্ছি, দেখাচ্ছি।",
   birthday: "2007-12-13",
   peopleHelped: 16,
-  fieldsExplored: ["Video editing", "Cycling", "Robotics", "Chess", "Sudoku", "Speedcubing"],
+  fieldsExplored: ["Video editing", "Cycling", "Robotics", "Chess", "Sudoku", "Speedcubing", "Running"],
   hiPhoto: "hi.jpg",
 
   emails: [
@@ -109,7 +109,7 @@ window.DATA = {
   ],
 
   notes: {
-    mirobo: "The place where I nerd out.",
+    mirobo: "The platform featuring all these builds, and the place where I nerd out.",
     journey: "Where I try new things, set silly challenges, and beat my own records.",
     made: "Things I made. Some of them even work (somehow).",
     trophies: "The \"sort of\" is doing a lot of work here.",
@@ -315,7 +315,7 @@ window.DATA = {
 
   trophies: [
     {
-      title: "IYMC", tags: ["2026", "Qualified"], line: "International Youth Math Challenge 2026. Passed the Qualification Round; qualified for the Pre-Final.",
+      title: "IYMC", art: "math", tags: ["2026", "Qualified"], line: "International Youth Math Challenge 2026. Passed the Qualification Round; qualified for the Pre-Final.",
       story: [
         { h: "What happened", p: "The International Youth Math Challenge is an online mathematics competition for students worldwide. I passed its Qualification Round in the Youth age group and qualified for the Pre-Final, results announced on 12 October 2026." },
         { h: "How I prepared", p: "On my own again, the same way as IPhyC. A year later, a different subject, the same result." },
@@ -325,7 +325,7 @@ window.DATA = {
       links: [{ label: "Check on iymc.info", url: "https://iymc.info/verify" }]
     },
     {
-      title: "IPhyC", tags: ["2025", "Qualified"], line: "International Physics Competition 2025. Passed the Qualification Round; qualified for the Semi-Final.",
+      title: "IPhyC", art: "atom", tags: ["2025", "Qualified"], line: "International Physics Competition 2025. Passed the Qualification Round; qualified for the Semi-Final.",
       story: [
         { h: "What happened", p: "The International Physics Competition is an online olympiad open to students worldwide. I passed its Qualification Round in the Youth age group and earned a place in the Semi-Final, results announced on 16 February 2026." },
         { h: "How I prepared", p: "Entirely on my own. No coaching, no mentor, no one checking my work. Just me, the problems and whatever I could find to learn from." },
@@ -335,13 +335,13 @@ window.DATA = {
       links: [{ label: "Check on iphyc.org", url: "https://www.iphyc.org/verify" }]
     },
     {
-      title: "Recitation, Lions Club", tags: ["2014", "2nd place", "With certificate"],
+      title: "Recitation, Lions Club", art: "mic", artA: "2ND", tags: ["2014", "2nd place", "With certificate"],
       line: "Shaheed Day and International Mother Language Day competition, Lions Club of Chandpur Rupali. Class 2.",
       story: [{ h: "What happened", p: "Competed in recitation in the primary division of the Lions Club of Chandpur Rupali's competition for Shaheed Day and International Mother Language Day, and placed 2nd." },
         { img: "cert-lions-2014.jpg", cap: "Certificate, 2014." }]
     },
     {
-      title: "Recitation, Sorolipi Natyadol", tags: ["2014", "3rd place", "With certificate"],
+      title: "Recitation, Sorolipi Natyadol", art: "mic", artA: "3RD", tags: ["2014", "3rd place", "With certificate"],
       line: "Sorolipi Natyadol anniversary competition, Chandpur. Class 2.",
       story: [{ h: "What happened", p: "Competed in recitation at Sorolipi Natyadol's anniversary drawing, handwriting and recitation competition on 24 March 2014, and placed 3rd." },
         { img: "cert-sorolipi-2014.jpg", cap: "Certificate, 2014." }]
@@ -350,48 +350,48 @@ window.DATA = {
 
   academics: [
     {
-      title: "HSC GPA 5.00", tags: ["2025", "With certificate"], line: "Dhaka College, Dhaka Board, Science group.",
+      title: "HSC GPA 5.00", art: "cert", artA: "HSC", artB: "5.00", tags: ["2025", "With certificate"], line: "Dhaka College, Dhaka Board, Science group.",
       story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the 2025 Higher Secondary Certificate exam, Science group, at Dhaka College under the Dhaka Board." },
         { img: "cert-hsc-2025.jpg", cap: "Certificate, 2025." }]
     },
     {
-      title: "SSC GPA 5.00", tags: ["2023", "With certificate"], line: "Al Amin Academy School and College, Comilla Board, Science group.",
+      title: "SSC GPA 5.00", art: "cert", artA: "SSC", artB: "5.00", tags: ["2023", "With certificate"], line: "Al Amin Academy School and College, Comilla Board, Science group.",
       story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the 2023 Secondary School Certificate exam, Science group, at Al Amin Academy School and College under the Comilla Board." },
         { img: "cert-ssc-2023.jpg", cap: "Certificate, 2023." }]
     },
     {
-      title: "JSC", tags: ["2020", "Passed", "No exam held", "With certificate"], line: "Al Amin Academy, Chandpur, Comilla Board. The COVID year.",
+      title: "JSC", art: "cert", artA: "JSC", artB: "PASS", tags: ["2020", "Passed", "No exam held", "With certificate"], line: "Al Amin Academy, Chandpur, Comilla Board. The COVID year.",
       story: [
         { h: "Result", p: "The 2020 JSC exam was cancelled because of COVID-19. Every registered student passed and got a certificate without a GPA, so mine says I passed, with no grade to show." },
         { img: "cert-jsc-2020.jpg", cap: "Certificate, 2020." }
       ]
     },
     {
-      title: "Merit Scholarship", tags: ["2018", "Scholarship", "With certificate"],
+      title: "Merit Scholarship", art: "medal", artA: "A+", tags: ["2018", "Scholarship", "With certificate"],
       line: "Merit Scholarship Exam, Association of Model Institutions, Chandpur. Class 6.",
       story: [{ h: "What happened", p: "Sat the Class 6 merit scholarship exam organised by the Association of Model Institutions, Chandpur, and was awarded a scholarship in the A+ grade." },
         { img: "cert-merit-2018.jpg", cap: "Certificate, 2018." }]
     },
     {
-      title: "PEC GPA 5.00", tags: ["2017", "With certificate"], line: "Primary Education Completion Exam 2017, Al Amin Academy, Chandpur.",
+      title: "PEC GPA 5.00", art: "cert", artA: "PEC", artB: "5.00", tags: ["2017", "With certificate"], line: "Primary Education Completion Exam 2017, Al Amin Academy, Chandpur.",
       story: [{ h: "Result", p: "GPA 5.00 out of 5.00 in the national Primary Education Completion Exam." },
         { img: "pec-result.jpg", cap: "My PEC result." },
         { img: "cert-pec-2017.jpg", cap: "Certificate, 2017." }]
     },
     {
-      title: "Islamic Education Society Merit Exam", tags: ["2017", "Scholarship", "With certificate"],
+      title: "Islamic Education Society Merit Exam", art: "medal", artA: "★", tags: ["2017", "Scholarship", "With certificate"],
       line: "Islamic Education Society, Dhaka. Class 4, Chattogram division.",
       story: [{ h: "What happened", p: "Took the Islamic Education Society's 2017 merit exam from Al Amin Academy, Chandpur, and was awarded a scholarship in the General grade." },
         { img: "cert-ies-2017.jpg", cap: "Certificate, 2017." }]
     },
     {
-      title: "Merit Scholarship", tags: ["2015", "Scholarship", "With certificate"],
+      title: "Merit Scholarship", art: "medal", artA: "A+", tags: ["2015", "Scholarship", "With certificate"],
       line: "Association of Model Institutions, Chandpur. Class 3.",
       story: [{ h: "What happened", p: "Sat the Class 3 merit scholarship exam and was awarded a scholarship in the A+ grade." },
         { img: "cert-merit-2015.jpg", cap: "Certificate, 2015." }]
     },
     {
-      title: "Merit Scholarship", tags: ["2014", "Scholarship", "With certificate"],
+      title: "Merit Scholarship", art: "medal", artA: "A+", tags: ["2014", "Scholarship", "With certificate"],
       line: "Association of Model Institutions, Chandpur. Class 2.",
       story: [{ h: "What happened", p: "Sat the Class 2 merit scholarship exam and was awarded a scholarship in the A+ grade." },
         { img: "cert-merit-2014.jpg", cap: "Certificate, 2014." }]
@@ -401,7 +401,7 @@ window.DATA = {
   /* Events: put photos inside the story like { img: "x.jpg", cap: "caption" } */
   events: [
     {
-      title: "RoboGenesis Basic Robotics Workshop", tags: ["Completed", "With certificate"],
+      title: "RoboGenesis Basic Robotics Workshop", img: "robogenesis.jpg", tags: ["Completed", "With certificate"],
       line: "Wing Foundation Bangladesh, 8 hours. I guided my 7-member team.",
       story: [
         { h: "What it was", p: "An 8-hour basic robotics workshop by Wing Foundation Bangladesh, on 5 September 2026." },
@@ -413,7 +413,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Robo Olympiad, NWPGCL BUET Robo Carnival", tags: ["Participated", "With certificate"],
+      title: "Robo Olympiad, NWPGCL BUET Robo Carnival", img: "olympiad.jpg", tags: ["Participated", "With certificate"],
       line: "BUET Robotics Society, February 2026. Where it all started.",
       story: [
         { h: "What it was", p: "The Robo Olympiad at the NWPGCL BUET Robo Carnival 2026, organized by BUET Robotics Society, held on 5 and 6 February 2026 on the BUET campus." },
@@ -424,7 +424,7 @@ window.DATA = {
       ]
     },
     {
-      title: "PCB Design Workshop", tags: ["Participated", "With certificate"],
+      title: "PCB Design Workshop", art: "pcb", tags: ["Participated", "With certificate"],
       line: "IEEE RAS IUT SBC, on Zoom. Learning PCB design in EasyEDA.",
       story: [
         { h: "What it was", p: "A beginner PCB design workshop by IEEE RAS IUT SBC, run on Zoom, using EasyEDA. It was part of iTest Bangladesh's PCB Design Workshop & Contest 2026." },
@@ -432,7 +432,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Computer Office Application (360 hours)", tags: ["Completed", "Grade A+", "With certificate"],
+      title: "Computer Office Application (360 hours)", art: "pc", tags: ["Completed", "Grade A+", "With certificate"],
       line: "National Skill Standard Basic, Bangladesh Technical Education Board. 2022.",
       story: [
         { h: "What it was", p: "A 6-month, 360-hour government-certified course in Computer Office Application at the Computer and Information Technical Training Center, Chandpur (January to June 2022 session)." },
@@ -441,7 +441,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Drawing Training", tags: ["Completed", "A+", "With certificate"],
+      title: "Drawing Training", art: "palette", tags: ["Completed", "A+", "With certificate"],
       line: "Bangladesh Shishu Academy, Chandpur (Ministry of Women and Children Affairs). 2013 to 2014.",
       story: [
         { h: "What it was", p: "A two-year training course in drawing." },
@@ -450,7 +450,7 @@ window.DATA = {
       ]
     },
     {
-      title: "Recitation Training", tags: ["Completed", "A+", "With certificate"],
+      title: "Recitation Training", art: "mic", tags: ["Completed", "A+", "With certificate"],
       line: "Bangladesh Shishu Academy, Chandpur (Ministry of Women and Children Affairs). 2013 to 2014.",
       story: [
         { h: "What it was", p: "A two-year training course in recitation." },
@@ -461,14 +461,14 @@ window.DATA = {
   ],
 
   delusions: [
-    { t: "Start a channel to share my robotics journey.", sub: "Done: Mi Robo, where I build in public and in Bangla.", done: true },
-    { t: "Start a space to share what I explore.", sub: "Done: Omi's Journey, where I document challenges, experiments and whatever I'm trying next.", done: true },
-    { t: "Build a mini drone.", sub: "Small, lightweight and easy to craft, something anyone could build at home." },
-    { t: "Build a go-kart.", sub: "Because I love cars, and one day I want to drive something I built myself." },
+    { art: "hub", t: "Start a channel to share my robotics journey.", sub: "Done: Mi Robo, where I build in public and in Bangla.", done: true },
+    { art: "hub", artA: "journey", t: "Start a space to share what I explore.", sub: "Done: Omi's Journey, where I document challenges, experiments and whatever I'm trying next.", done: true },
+    { art: "drone", t: "Build a mini drone.", sub: "Small, lightweight and easy to craft, something anyone could build at home." },
+    { art: "kart", t: "Build a go-kart.", sub: "Because I love cars, and one day I want to drive something I built myself." },
     { t: "Explore at least 15 different fields.", sub: "Life is too big to spend on just one thing.", progress: 15, count: "fields" },
     { t: "Help 100 curious minds get into robotics.", sub: "One beginner at a time, so nobody has to figure it out alone like I did.", progress: 100, count: "helped" },
-    { t: "Make one medical test more affordable and efficient.", sub: "Just one to start. My family knows how much these tests cost." },
-    { t: "Turn Mi Robo into a nonprofit.", sub: "Free robotics education for kids, free resources for anyone who's curious, and competitions that light the spark I found at the Carnival." }
+    { art: "med", t: "Make one medical test more affordable and efficient.", sub: "Just one to start. My family knows how much these tests cost." },
+    { art: "heart", t: "Turn Mi Robo into a nonprofit.", sub: "Free robotics education for kids, free resources for anyone who's curious, and competitions that light the spark I found at the Carnival." }
   ],
 
   /* Sudoku numbers: update these by hand when they change */
@@ -502,6 +502,12 @@ window.DATA = {
         { h: "The counter", p: "Every book I finish goes on my Mi Robo Shelf, my own app, and the number above counts itself from there." }
       ],
       links: [{ label: "See my shelf", url: "https://mi-robo.github.io/Shelf/?u=c57907552788204f242e1a418b9a4757&o=mi-robo" }] },
+    { title: "Running", art: "run", line: "Running with a run club. First stop: 5k.",
+      story: [
+        { h: "Where I run", p: "With Active Soul Run Club." },
+        { h: "How it goes", p: "I run until I get tired, walk a bit, then run again." },
+        { h: "First target", p: "A 5k under 30 minutes." }
+      ] },
     { title: "Cycling", img: "cycle.jpg", line: "I ride in the rain too.",
       story: [
         { h: "The ride", p: "My teal cycle and I go out even when it rains." }
@@ -699,8 +705,50 @@ window.DATA = {
     background: var(--mint); box-shadow: inset 0 0.38rem 0 #5aa86f, 3px 3px 0 var(--board-dark);
   }
   .count { font-family: var(--label); font-size: 0.7rem; color: var(--silk-dim); padding: 0.15rem 0.45rem; border: 2px solid var(--soft-line); }
-  .note { color: var(--silk-dim); margin: 0.45rem 0 1.1rem; max-width: 46rem; }
   .head .btn { margin-left: auto; }
+
+  /* Section lead line, highlighted */
+  .note { color: var(--silk); font-size: 1.06rem; line-height: 1.5; margin: 0.6rem 0 1.2rem; max-width: 46rem; padding: 0.45rem 0.8rem; border-left: 5px solid var(--gold); background: rgba(227,179,65,0.09); box-shadow: 3px 3px 0 var(--board-dark); }
+  /* One-box feature cards (Mi Robo, Omi's Journey) */
+  .card.feature { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .feature .thumb { aspect-ratio: 16 / 9; }
+  .feature .body { padding: 1rem 1.1rem 1.15rem; gap: 0.35rem; }
+  .feature .title { font-size: 2.2rem; }
+  .feature .bigstats b { font-size: 3.6rem; }
+  .minis { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.5rem; }
+  .mini { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.55rem; background: var(--board-deep); border: 2px solid var(--soft-line); font-size: 0.82rem; color: var(--silk-dim); max-width: 100%; }
+  .mini b { font-family: var(--head); font-weight: 400; font-size: 1.25rem; line-height: 1; color: var(--silk); }
+  .mini i { width: 0.7rem; height: 0.7rem; flex: none; display: block; }
+  .mini.youtube i { background: #e62117; } .mini.instagram i { background: #e1306c; } .mini.tiktok i { background: #25f4ee; }
+  .feature .more { margin-top: 0.45rem; font-family: var(--label); font-size: 0.62rem; color: var(--gold); }
+  .plats { display: grid; gap: 0.7rem; margin-top: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .plat { display: grid; gap: 0.15rem; padding: 0.75rem 0.85rem; background: var(--panel); border: 3px solid var(--line); border-top-width: 8px; text-decoration: none; color: var(--silk); box-shadow: 4px 4px 0 var(--board-dark); min-width: 0; }
+  .plat.youtube { border-top-color: #e62117; } .plat.instagram { border-top-color: #e1306c; } .plat.tiktok { border-top-color: #25f4ee; }
+  .plat .pn { font-family: var(--head); font-size: 1.5rem; line-height: 1; }
+  .plat .ph2 { color: var(--silk-dim); font-size: 0.88rem; overflow-wrap: anywhere; }
+  .plat:hover { border-color: var(--gold); }
+  .rows-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--silk-dim); }
+  /* Delusion cards */
+  .card.dream { cursor: default; }
+  .card.dream:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
+  .card.dream .title { font-size: 1.4rem; line-height: 1.05; }
+  .card.dream.done { border-color: var(--mint); }
+  .card.dream.done .title { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--coral); color: var(--silk-dim); }
+  .card.dream .bar-label { margin: 0.3rem 0 0; font-size: 0.8rem; color: var(--silk-dim); }
+  .card .tag { max-width: 100%; overflow-wrap: anywhere; }
+  .card .title, .card .line { overflow-wrap: anywhere; hyphens: auto; }
+  @media (max-width: 560px) {
+    .grid .card .title { font-size: 1.3rem; }
+    .grid .card .line { font-size: 0.84rem; }
+    .grid .card .body { padding: 0.65rem 0.7rem 0.8rem; }
+    .card.feature .title { font-size: 1.9rem; }
+  }
+  @media (min-width: 760px) {
+    .card.feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .card.feature .thumb { aspect-ratio: auto; min-height: 17rem; max-height: 22rem; height: 100%; border-bottom: 0; border-right: 3px solid var(--board-dark); }
+    .feature .body { align-content: center; padding: 1.3rem 1.5rem; }
+    .plats { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  }
 
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card {
@@ -762,14 +810,6 @@ window.DATA = {
   .row .t { font-family: var(--head); font-size: 1.65rem; line-height: 1; display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; align-items: center; }
 
   /* Delusions */
-  .dreams { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; counter-reset: d; }
-  .dream { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0.8rem; padding: 0.85rem 0.95rem; background: var(--board-deep); border: 3px dashed var(--soft-line); }
-  .dream .box { width: 1.7rem; height: 1.7rem; margin-top: 0.15rem; border: 3px solid var(--silk); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 1.6rem; color: var(--mint); line-height: 1; }
-  .dream .t { font-family: var(--head); font-size: 1.6rem; line-height: 1.05; }
-  .dream .s { color: var(--silk-dim); font-size: 0.93rem; margin-top: 0.2rem; }
-  .dream.done { border-style: solid; border-color: var(--mint); background: rgba(127,224,168,0.06); }
-  .dream.done .t { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--coral); color: var(--silk-dim); }
-  .dream.done .box { border-color: var(--mint); }
   .bar { margin-top: 0.55rem; height: 0.9rem; background: var(--oled); border: 2px solid var(--silk); position: relative; }
   .bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--mint) 0 8px, #5aa86f 8px 10px); }
   .bar-label { margin-top: 0.3rem; font-family: var(--label); font-size: 0.62rem; color: var(--mint); }
@@ -838,8 +878,7 @@ window.DATA = {
     .highlights { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .highlights .hl:first-child { grid-column: auto; }
     .rows.two { grid-template-columns: 1fr 1fr; }
-    .dreams { grid-template-columns: 1fr 1fr; }
-    dialog.sheet { margin: auto; border: 4px solid var(--gold); box-shadow: 10px 10px 0 var(--board-dark); }
+      dialog.sheet { margin: auto; border: 4px solid var(--gold); box-shadow: 10px 10px 0 var(--board-dark); }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1000,6 +1039,89 @@ window.DATA = {
       });
       s += quad(F.left, 0, 0, 3, 3, "rgba(0,0,0,0.08)") + quad(F.right, 0, 0, 3, 3, "rgba(0,0,0,0.22)");
       s += quad(F.left, 1.22, 1.24, 1.42, 1.76, "#bff3ff") + quad(F.left, 1.58, 1.24, 1.78, 1.76, "#bff3ff");
+    } else if (kind === "run") {
+      s += '<rect width="160" height="120" fill="#1a1430"/>';
+      s += '<rect x="0" y="92" width="160" height="28" fill="#b5523b"/><rect x="0" y="92" width="160" height="3" fill="#f2f0e6"/><rect x="0" y="106" width="160" height="2" fill="rgba(242,240,230,.6)"/>';
+      for (var sl = 0; sl < 4; sl++) s += '<rect x="' + (14 + sl * 6) + '" y="' + (40 + sl * 12) + '" width="' + (22 - sl * 3) + '" height="3" fill="rgba(191,243,255,.35)"/>';
+      var RUN = ["....###....", "....###....", "....###....", "..######...", ".#.####.#..", "#..####..#.", "...####....", "...#..##...", "..#....#...", ".#......#..", "#........##"];
+      s += px(RUN, 58, 24, 6, "#05070a") + px(RUN, 56, 22, 6, "#bff3ff");
+      s += '<rect x="80" y="28" width="3" height="5" fill="#05070a"/><rect x="86" y="28" width="3" height="5" fill="#05070a"/>';
+      s += t(134, 40, "5K", 26, "#e3b341");
+    } else if (kind === "math") {
+      s += '<rect width="160" height="120" fill="#6b3a1e"/><rect x="8" y="8" width="144" height="104" fill="#163b2e"/>';
+      s += t(52, 76, "π", 58, "#f2f0e6") + t(112, 46, "Σx²", 22, "#bff3ff") + t(116, 80, "√2", 22, "#f6d27a") + t(112, 104, "a+b", 16, "rgba(242,240,230,.6)");
+      s += '<rect x="22" y="94" width="12" height="4" fill="#f2f0e6"/>';
+    } else if (kind === "atom") {
+      s += '<rect width="160" height="120" fill="#0d1430"/>';
+      [0, 60, 120].forEach(function (r) { s += '<ellipse cx="80" cy="60" rx="52" ry="18" fill="none" stroke="#bff3ff" stroke-width="3" transform="rotate(' + r + ' 80 60)" shape-rendering="auto"/>'; });
+      s += '<circle cx="80" cy="60" r="16" fill="#e3b341" shape-rendering="auto"/><rect x="72" y="53" width="4" height="10" fill="#05070a"/><rect x="84" y="53" width="4" height="10" fill="#05070a"/>';
+      s += '<circle cx="128" cy="44" r="5" fill="#ff8a6b" shape-rendering="auto"/><circle cx="46" cy="98" r="5" fill="#7fe0a8" shape-rendering="auto"/>';
+    } else if (kind === "mic") {
+      s += '<rect width="160" height="120" fill="#2a1430"/>';
+      for (var sp = 0; sp < 160; sp += 20) s += '<rect x="' + sp + '" y="0" width="10" height="120" fill="rgba(255,255,255,0.025)"/>';
+      s += '<rect x="50" y="16" width="32" height="44" fill="#c9c9d1"/><rect x="46" y="20" width="40" height="36" fill="#c9c9d1"/>';
+      for (var my = 0; my < 4; my++) for (var mx = 0; mx < 4; mx++) s += '<rect x="' + (52 + mx * 8) + '" y="' + (24 + my * 8) + '" width="4" height="4" fill="#6b6b78"/>';
+      s += '<rect x="60" y="60" width="12" height="30" fill="#05070a"/><rect x="48" y="90" width="36" height="8" fill="#05070a"/>';
+      if (a) s += '<rect x="96" y="32" width="50" height="34" fill="#e3b341"/><rect x="100" y="36" width="42" height="26" fill="#f6d27a"/>' + t(121, 58, a, 22, "#2a1f00");
+    } else if (kind === "cert") {
+      s += '<rect width="160" height="120" fill="#16122a"/>';
+      s += '<rect x="22" y="14" width="120" height="96" fill="#05070a"/><rect x="18" y="10" width="120" height="96" fill="#f2f0e6"/><rect x="24" y="16" width="108" height="84" fill="none" stroke="#a37d1a" stroke-width="2"/>';
+      s += t(78, 40, a || "", 18, "#0f3b3a") + t(78, 78, b || "", 34, "#0f3b3a");
+      s += '<circle cx="118" cy="92" r="11" fill="#c4553b" shape-rendering="auto"/><polygon points="110,100 106,116 113,111 118,116 116,101" fill="#c4553b"/>';
+    } else if (kind === "medal") {
+      s += '<rect width="160" height="120" fill="#102a3a"/>';
+      s += '<polygon points="56,8 74,8 90,54 72,54" fill="#c4553b"/><polygon points="104,8 86,8 70,54 88,54" fill="#3f8fe0"/>';
+      s += '<circle cx="80" cy="78" r="30" fill="#a37d1a" shape-rendering="auto"/><circle cx="80" cy="76" r="26" fill="#e3b341" shape-rendering="auto"/>' + t(80, 88, a || "", 30, "#2a1f00");
+    } else if (kind === "pc") {
+      s += '<rect width="160" height="120" fill="#151a26"/>';
+      s += '<rect x="34" y="14" width="92" height="70" fill="#d8cfb4"/><rect x="42" y="22" width="76" height="52" fill="#05070a"/>' + eyesSvg(80, 48, "#7fe0a8").replace(/width="12" height="28"/g, 'width="9" height="20"');
+      s += '<rect x="68" y="84" width="24" height="8" fill="#b8ae92"/><rect x="40" y="92" width="80" height="12" fill="#d8cfb4"/>';
+      for (var kx = 0; kx < 9; kx++) s += '<rect x="' + (44 + kx * 8) + '" y="95" width="6" height="2" fill="#8a826c"/><rect x="' + (44 + kx * 8) + '" y="99" width="6" height="2" fill="#8a826c"/>';
+    } else if (kind === "palette") {
+      s += '<rect width="160" height="120" fill="#2a1f14"/>';
+      s += '<ellipse cx="74" cy="62" rx="50" ry="38" fill="#d9a066" shape-rendering="auto"/><circle cx="96" cy="80" r="8" fill="#2a1f14" shape-rendering="auto"/>';
+      [["#e0453a", 46, 44], ["#2f7be0", 66, 34], ["#ffd23a", 88, 40], ["#2fbf6a", 44, 66], ["#9b5bff", 62, 82]].forEach(function (p) { s += '<rect x="' + p[1] + '" y="' + p[2] + '" width="12" height="12" fill="' + p[0] + '"/>'; });
+      s += '<polygon points="118,18 126,22 104,74 98,72" fill="#c9c9d1" shape-rendering="auto"/><rect x="96" y="72" width="8" height="10" fill="#05070a"/>';
+    } else if (kind === "drone") {
+      s += '<rect width="160" height="120" fill="#10243a"/>';
+      for (var cl = 0; cl < 3; cl++) s += '<rect x="' + (14 + cl * 52) + '" y="' + (12 + (cl % 2) * 10) + '" width="26" height="6" fill="rgba(242,240,230,.15)"/>';
+      s += '<rect x="30" y="58" width="100" height="6" fill="#6b6b78"/><rect x="77" y="40" width="6" height="40" fill="#6b6b78"/>';
+      [[30, 56], [130, 56]].forEach(function (p) { s += '<rect x="' + (p[0] - 22) + '" y="' + (p[1] - 6) + '" width="44" height="4" fill="#bff3ff"/><rect x="' + (p[0] - 3) + '" y="' + (p[1] - 4) + '" width="6" height="8" fill="#05070a"/>'; });
+      s += '<rect x="62" y="50" width="36" height="24" fill="#e3b341"/><rect x="66" y="54" width="28" height="16" fill="#05070a"/><rect x="71" y="57" width="5" height="10" fill="#bff3ff"/><rect x="84" y="57" width="5" height="10" fill="#bff3ff"/>';
+    } else if (kind === "kart") {
+      s += '<rect width="160" height="120" fill="#1b1b24"/><rect x="0" y="92" width="160" height="28" fill="#2c2c36"/>';
+      for (var rl = 0; rl < 160; rl += 32) s += '<rect x="' + rl + '" y="104" width="16" height="4" fill="#e3b341"/>';
+      s += '<rect x="26" y="66" width="108" height="16" fill="#c4553b"/><rect x="118" y="58" width="22" height="10" fill="#c4553b"/><rect x="20" y="58" width="12" height="16" fill="#6b6b78"/>';
+      s += '<rect x="66" y="40" width="26" height="26" fill="#f2f0e6"/><rect x="70" y="46" width="18" height="10" fill="#05070a"/><rect x="73" y="48" width="4" height="6" fill="#bff3ff"/><rect x="81" y="48" width="4" height="6" fill="#bff3ff"/>';
+      [[42, 84], [118, 84]].forEach(function (p) { s += '<rect x="' + (p[0] - 12) + '" y="' + (p[1] - 10) + '" width="24" height="20" fill="#05070a"/><rect x="' + (p[0] - 4) + '" y="' + (p[1] - 3) + '" width="8" height="6" fill="#6b6b78"/>'; });
+    } else if (kind === "dots") {
+      s += '<rect width="160" height="120" fill="' + (b === "fields" ? "#0f2a22" : "#1a1430") + '"/>';
+      var total = a.total, lit = a.lit, cols = total > 20 ? 10 : 5, rowsN = Math.ceil(total / cols), sz = total > 20 ? 8 : 22, gp = total > 20 ? 2 : 6;
+      var W = cols * sz + (cols - 1) * gp, H = rowsN * sz + (rowsN - 1) * gp, x0 = (160 - W) / 2, y0 = (120 - H) / 2;
+      for (var di = 0; di < total; di++) {
+        var dx = x0 + (di % cols) * (sz + gp), dy = y0 + Math.floor(di / cols) * (sz + gp), on = di < lit;
+        s += '<rect x="' + dx + '" y="' + dy + '" width="' + sz + '" height="' + sz + '" fill="' + (on ? (b === "fields" ? "#7fe0a8" : "#bff3ff") : "rgba(255,255,255,0.08)") + '"/>';
+        if (on && sz > 12) s += '<rect x="' + (dx + 6) + '" y="' + (dy + 6) + '" width="3" height="8" fill="#05070a"/><rect x="' + (dx + 13) + '" y="' + (dy + 6) + '" width="3" height="8" fill="#05070a"/>';
+      }
+    } else if (kind === "med") {
+      s += '<rect width="160" height="120" fill="#2a0f14"/>';
+      for (var gx = 0; gx < 160; gx += 16) s += '<rect x="' + gx + '" y="0" width="1" height="120" fill="rgba(255,138,107,.12)"/>';
+      for (var gy = 0; gy < 120; gy += 16) s += '<rect x="0" y="' + gy + '" width="160" height="1" fill="rgba(255,138,107,.12)"/>';
+      s += '<polyline points="0,70 40,70 50,70 58,40 68,96 78,56 86,70 160,70" fill="none" stroke="#7fe0a8" stroke-width="4" shape-rendering="auto"/>';
+      s += '<rect x="112" y="18" width="18" height="44" fill="#f2f0e6"/><rect x="114" y="40" width="14" height="20" fill="#e0453a"/><rect x="108" y="14" width="26" height="6" fill="#c9c9d1"/>';
+    } else if (kind === "heart") {
+      s += '<rect width="160" height="120" fill="#1a2230"/>';
+      var HEART = [".##...##.", "####.####", "#########", "#########", ".#######.", "..#####..", "...###...", "....#...."];
+      s += px(HEART, 56, 24, 9, "#05070a") + px(HEART, 53, 21, 9, "#ff6fa8");
+      s += '<rect x="74" y="44" width="7" height="16" fill="#05070a"/><rect x="88" y="44" width="7" height="16" fill="#05070a"/>';
+    } else if (kind === "hub") {
+      var j = a === "journey";
+      s += '<rect width="160" height="120" fill="' + (j ? "#1f1630" : "#05070a") + '"/>';
+      for (var hx = 0; hx < 160; hx += 20) s += '<rect x="' + hx + '" y="0" width="10" height="120" fill="rgba(255,255,255,0.025)"/>';
+      s += eyesSvg(80, 42, j ? "#e3b341" : "#bff3ff") + t(80, 86, j ? "OMI'S JOURNEY" : "MI ROBO", j ? 15 : 20, j ? "#f6d27a" : "#bff3ff");
+      var tiles = j ? [["#e62117", "yt"], ["#e1306c", "ig"]] : [["#e62117", "yt"], ["#e1306c", "ig"], ["#25f4ee", "tt"]];
+      var tw = 16, tg2 = 8, tx0 = 80 - (tiles.length * tw + (tiles.length - 1) * tg2) / 2;
+      tiles.forEach(function (tl, i) { var xx2 = tx0 + i * (tw + tg2); s += '<rect x="' + xx2 + '" y="96" width="' + tw + '" height="12" fill="' + tl[0] + '"/>'; if (tl[1] === "yt") s += '<polygon points="' + (xx2 + 6) + ',99 ' + (xx2 + 6) + ',105 ' + (xx2 + 11) + ',102" fill="#fff"/>'; });
     } else if (kind === "pcb") {
       s += '<rect width="160" height="120" fill="#0f5a3a"/>';
       var tr = [[10, 30, 70, 30], [70, 30, 70, 60], [70, 60, 140, 60], [20, 90, 100, 90], [100, 90, 100, 40], [100, 40, 150, 40], [40, 10, 40, 110], [120, 75, 120, 115]];
@@ -1138,12 +1260,12 @@ window.DATA = {
     function ph() { var p = el("div", "ph"); p.appendChild(el("i")); p.appendChild(el("i")); return p; }
     function setImg(src) {
       var img = el("img"); img.src = src; img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(item.art ? artNode(item.art) : ph(), img); };
+      img.onerror = function () { if (img.parentNode) img.parentNode.replaceChild(item.art ? artNode(item.art, item.artA, item.artB) : ph(), img); };
       var old = box.querySelector(".ph,img,svg"); if (old) box.replaceChild(img, old); else box.insertBefore(img, box.firstChild);
     }
     if (item.icon) { box.classList.add("icon"); box.style.background = item.iconBg || "var(--oled)"; setImg(item.icon); }
     else if (item.img) setImg(item.img);
-    else if (item.art) box.appendChild(artNode(item.art));
+    else if (item.art) box.appendChild(artNode(item.art, item.artA, item.artB));
     else { box.appendChild(ph()); if (item.github) readmeImage(item.github, setImg); }
     return box;
   }
@@ -1217,52 +1339,48 @@ window.DATA = {
   }
 
   /* ---------- Channel sections ---------- */
-  function channelCards(key, sec) {
-    var g = el("div", "grid four"), ch = D.channels[key];
-    var names = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
-    var arts = key === "mirobo" ? { youtube: "yt", instagram: "ig", tiktok: "tt" } : { youtube: "oj-yt", instagram: "oj-ig" };
+  var PNAMES = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
+  function platformBlocks(key) {
+    var g = el("div", "plats"), ch = D.channels[key];
     Object.keys(ch).forEach(function (p) {
-      var info = ch[p], a = ext(el("a", "card"), info.url);
-      var th = el("div", "thumb"); th.appendChild(artNode(arts[p])); a.appendChild(th);
-      var b = el("div", "body");
-      b.appendChild(el("span", "title", names[p]));
-      b.appendChild(el("span", "line", info.handle));
+      var info = ch[p], a = ext(el("a", "plat " + p), info.url);
+      a.appendChild(el("span", "pn", PNAMES[p]));
+      a.appendChild(el("span", "ph2", info.handle));
       var st = el("div", "stats"), f = el("div"), v = el("div"), fb = el("b"), vb = el("b");
       f.appendChild(fb); f.appendChild(el("small", "", p === "youtube" ? "subscribers" : "followers"));
       v.appendChild(vb); v.appendChild(el("small", "", p === "instagram" && key === "journey" ? "posts" : "videos"));
-      st.appendChild(f); st.appendChild(v); b.appendChild(st);
-      var wk = el("span", "weekly"); b.appendChild(wk);
+      st.appendChild(f); st.appendChild(v); a.appendChild(st);
+      var wk = el("span", "weekly"); a.appendChild(wk);
       onLive(function () {
         var d = p === "youtube" ? yt(key) : info;
         fb.textContent = fmt(d.followers); vb.textContent = fmt(d.videos);
-        wk.textContent = p === "youtube" && live.yt[key] ? "Live count, straight from YouTube" : "Weekly update. For the live count, " + verb.toLowerCase() + " this icon :P";
+        wk.textContent = p === "youtube" && live.yt[key] ? "Live count, straight from YouTube" : "Weekly update. For the live count, " + verb.toLowerCase() + " here :P";
       });
-      a.appendChild(b); g.appendChild(a);
+      g.appendChild(a);
     });
-    if (key === "mirobo") {
-      var r = ext(el("a", "card"), D.topReel.url), th2 = el("div", "thumb");
-      th2.appendChild(artNode("reel", D.topReel.views, D.topReel.likes)); r.appendChild(th2);
-      var b2 = el("div", "body");
-      b2.appendChild(el("span", "title", "Most viewed reel"));
-      b2.appendChild(el("span", "line", "Bangla lyrics on an OLED that can't print Bangla."));
-      var st2 = el("div", "stats");
-      [[D.topReel.views, "views"], [D.topReel.likes, "likes"]].forEach(function (x) { var d = el("div"); d.appendChild(el("b", "", x[0])); d.appendChild(el("small", "", x[1])); st2.appendChild(d); });
-      b2.appendChild(st2); r.appendChild(b2); g.appendChild(r);
-    }
-    sec.appendChild(g);
+    return g;
   }
-
-  var s1 = section("mirobo", "Mi Robo", D.notes.mirobo);
-  var about1 = el("button", "btn alt", "About Mi Robo"); about1.type = "button";
-  about1.addEventListener("click", function () { openSheet({ title: "Mi Robo", art: "yt", story: D.aboutMiRobo, links: [{ label: "All builds on GitHub", url: "https://github.com/mi-robo/Mi-Robo-Projects" }] }); });
-  s1.querySelector(".head").appendChild(about1);
-  channelCards("mirobo", s1);
-
-  var s2 = section("journey", "Omi's Journey", D.notes.journey);
-  var about2 = el("button", "btn alt", "About the channel"); about2.type = "button";
-  about2.addEventListener("click", function () { openSheet({ title: "Omi's Journey", art: "oj-yt", story: D.aboutJourney, links: [].concat(D.journeyFavorite ? [D.journeyFavorite] : [], [{ label: "YouTube", url: D.channels.journey.youtube.url }, { label: "Instagram", url: D.channels.journey.instagram.url }]) }); });
-  s2.querySelector(".head").appendChild(about2);
-  channelCards("journey", s2);
+  function featureBox(key, item, sec) {
+    var c = el("button", "card feature"); c.type = "button";
+    var th = el("div", "thumb"); th.appendChild(artNode("hub", key)); c.appendChild(th);
+    var b = el("div", "body");
+    b.appendChild(el("span", "title", item.title));
+    b.appendChild(el("span", "line", item.line));
+    var bs = el("div", "bigstats"), w = el("div"), n = el("b"), lab = el("small", "", item.countLabel), dot = el("i", "dot");
+    w.appendChild(n); lab.appendChild(dot); w.appendChild(lab); bs.appendChild(w); b.appendChild(bs);
+    var mini = el("div", "minis"), ch = D.channels[key];
+    Object.keys(ch).forEach(function (p) {
+      var m = el("span", "mini " + p), mb = el("b"); m.appendChild(el("i")); m.appendChild(mb); m.appendChild(document.createTextNode(" " + PNAMES[p])); mini.appendChild(m);
+      onLive(function () { mb.textContent = fmt(p === "youtube" ? yt(key).followers : ch[p].followers); });
+    });
+    b.appendChild(mini);
+    b.appendChild(el("span", "more", verb + " to open >"));
+    c.appendChild(b);
+    onLive(function () { n.textContent = fmt(followers(key)); dot.textContent = live.yt[key] ? "LIVE" : ""; });
+    c.addEventListener("click", function () { openSheet(item); });
+    sec.appendChild(c);
+  }
+  function cardGrid(items, sec, cls) { var g = el("div", "grid" + (cls ? " " + cls : "")); items.forEach(function (it) { g.appendChild(card(it)); }); sec.appendChild(g); return g; }
 
   /* ---------- Stuff I made ---------- */
   var types = { hardware: "Hardware", app: "Apps", writing: "Writing" };
@@ -1284,38 +1402,48 @@ window.DATA = {
     });
   s3.appendChild(fl); s3.appendChild(ai); s3.appendChild(grid);
 
-  /* ---------- Trophies, academics, events ---------- */
-  var s4 = section("trophies", "Trophies (sort of)", D.notes.trophies);
-  s4.appendChild(rows(D.trophies, "cup", true, D.notes.trophiesEarly));
-
-  var s5 = section("academics", "Academics", D.notes.academics);
-  s5.appendChild(rows(D.academics, "book", true));
-
-  var s6 = section("events", "Events, Courses & Workshops", D.notes.events);
-  s6.appendChild(rows(D.events, "flag", false));
-
-  /* ---------- Delusions ---------- */
-  var s7 = section("delusions", "The Delusions I Have", D.notes.delusions);
-  var dl = el("ol", "dreams");
-  D.delusions.forEach(function (d) {
-    var li = el("li", "dream" + (d.done ? " done" : "")), bx = el("span", "box", d.done ? "✓" : "");
-    var tx = el("div"); tx.appendChild(el("div", "t", d.t)); if (d.sub) tx.appendChild(el("p", "s", d.sub));
-    if (d.progress) {
-      var have = d.count === "fields" ? (D.fieldsExplored || []).length : D.peopleHelped;
-      var pct = Math.min(100, Math.round(have / d.progress * 100));
-      var bar = el("div", "bar"), fill = el("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
-      tx.appendChild(bar); tx.appendChild(el("p", "bar-label", have + " / " + d.progress + " so far"));
-      if (d.count === "fields") {
-        var fl2 = el("div", "tags fields"); (D.fieldsExplored || []).forEach(function (f) { fl2.appendChild(el("span", "tag mint", f)); }); tx.appendChild(fl2);
-      }
-    }
-    li.appendChild(bx); li.appendChild(tx); dl.appendChild(li);
-  });
-  s7.appendChild(dl); s7.appendChild(el("p", "loading", "More delusions loading"));
+  /* ---------- Mi Robo ---------- */
+  var s1 = section("mirobo", "Mi Robo", D.notes.mirobo);
+  featureBox("mirobo", { title: "Mi Robo", art: "hub", artA: "mirobo", line: "A Bangla robotics channel. Every build above lives here.", countLabel: "followers across YouTube, Instagram and TikTok", story: D.aboutMiRobo, platforms: "mirobo",
+    links: [{ label: "All builds on GitHub", url: "https://github.com/mi-robo/Mi-Robo-Projects" }, { label: "Most viewed reel", url: D.topReel.url }] }, s1);
 
   /* ---------- Side quests ---------- */
   var s8 = section("side", "Side Quests", D.notes.side);
-  var g8 = el("div", "grid"); D.side.forEach(function (it) { g8.appendChild(card(it)); }); s8.appendChild(g8);
+  cardGrid(D.side, s8);
+
+  /* ---------- Omi's Journey ---------- */
+  var s2 = section("journey", "Omi's Journey", D.notes.journey);
+  featureBox("journey", { title: "Omi's Journey", art: "hub", artA: "journey", line: "My English self-improvement channel. Silly challenges, real attempts.", countLabel: "followers across YouTube and Instagram", story: D.aboutJourney, platforms: "journey",
+    links: D.journeyFavorite ? [D.journeyFavorite] : [] }, s2);
+
+  /* ---------- Events, academics, trophies ---------- */
+  var s6 = section("events", "Events, Courses & Workshops", D.notes.events);
+  cardGrid(D.events, s6);
+  var s5 = section("academics", "Academics", D.notes.academics);
+  cardGrid(D.academics, s5);
+  var s4 = section("trophies", "Trophies (sort of)", D.notes.trophies);
+  cardGrid(D.trophies, s4);
+  if (D.notes.trophiesEarly) s4.appendChild(el("p", "rows-note", D.notes.trophiesEarly));
+
+  /* ---------- Delusions ---------- */
+  var s7 = section("delusions", "The Delusions I Have", D.notes.delusions);
+  var g7 = el("div", "grid");
+  D.delusions.forEach(function (d) {
+    var c = el("div", "card dream" + (d.done ? " done" : "")), th = el("div", "thumb");
+    var have = d.count === "fields" ? (D.fieldsExplored || []).length : d.count === "helped" ? D.peopleHelped : 0;
+    th.appendChild(d.count ? artNode("dots", { total: d.progress, lit: have }, d.count) : artNode(d.art || "hi", d.artA));
+    var tg = el("div", "tags"); tg.appendChild(el("span", "tag " + (d.done ? "mint" : "cyan"), d.done ? "Done" : "Delusion"));
+    th.appendChild(tg); c.appendChild(th);
+    var b = el("div", "body"); b.appendChild(el("span", "title", d.t)); if (d.sub) b.appendChild(el("span", "line", d.sub));
+    if (d.progress) {
+      var pct = Math.min(100, Math.round(have / d.progress * 100));
+      var bar = el("div", "bar"), fill = el("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
+      b.appendChild(bar); b.appendChild(el("p", "bar-label", have + " / " + d.progress + " so far"));
+      if (d.count === "fields") { var fl2 = el("div", "tags fields"); (D.fieldsExplored || []).forEach(function (f) { fl2.appendChild(el("span", "tag mint", f)); }); b.appendChild(fl2); }
+    }
+    c.appendChild(b); g7.appendChild(c);
+  });
+  s7.appendChild(g7); s7.appendChild(el("p", "loading", "More delusions loading"));
 
   /* ---------- Say hi ---------- */
   var s9 = section("hi", "Say hi", D.notes.hi);
@@ -1366,7 +1494,7 @@ window.DATA = {
         body.appendChild(strip);
       }
     } else if (it.art && !inline) {
-      var ma = el("div", "media art"); ma.appendChild(artNode(it.art)); body.appendChild(ma);
+      var ma = el("div", "media art"); ma.appendChild(artNode(it.art, it.artA, it.artB)); body.appendChild(ma);
     }
     var h = el("h3", "", it.title); h.id = "sheetTitle";
     if (it.icon) { var tb = el("div", "titlebar"), ic = el("img"); ic.src = it.icon; ic.alt = ""; ic.style.background = it.iconBg || ""; tb.appendChild(ic); tb.appendChild(h); body.appendChild(tb); }
@@ -1382,6 +1510,7 @@ window.DATA = {
     });
     (it.text || []).forEach(function (p) { tx.appendChild(el("p", "", p)); });
     body.appendChild(tx);
+    if (it.platforms) body.appendChild(platformBlocks(it.platforms));
     if (it.live === "chess") {
       var r = el("div", "ratings"); body.appendChild(r);
       onLive(function () {
