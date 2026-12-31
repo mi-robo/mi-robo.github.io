@@ -108,7 +108,7 @@ window.DATA = {
   ],
 
   notes: {
-    mirobo: "The platform featuring all these builds, and the place where I nerd out.",
+    mirobo: "Where all my babiesss were born.",
     journey: "Where I try new things, set silly challenges, and beat my own records.",
     made: "My babiesss (they don't bite, click them and hear their stories)",
     trophies: "The \"sort of\" is doing a lot of work here.",
@@ -121,26 +121,14 @@ window.DATA = {
   },
 
   aboutMiRobo: [
-    { h: "What it is", p: "A Bangla robotics channel where I document learning electronics as a beginner, one build per video, in a Day N style. These are not expert tutorials. It is my own beginner journey." },
-    { h: "Why Bangla", p: "So Bangla-medium beginners can learn without an English barrier." },
-    { h: "How I learned", p: "From free YouTube videos, like freeCodeCamp's Arduino videos, and then by making my own small projects." },
-    { h: "How every build is shared", p: "Each project has its own folder on GitHub with a README, a circuit diagram, the code and a Wokwi simulation link." },
-    { h: "What happened", p: "My most viewed reel, the Bangla lyrics build, has 470k views and 52k likes. Viewers build the projects straight from my GitHub repo and message me about them, and I help them get their builds working." }
+    {"h": "Why I started it", "p": "I was learning electronics from free videos, and most of them were in English. I kept thinking about people in my community who don't understand English. So I started posting everything I learn, in Bangla."},
+    {"h": "Behind the scenes", "p": "I'm not an expert, I just post Day 1, Day 2 and so on as I go. Then the Bangla lyrics video blew up and my DMs flooded with \"How do I get started?\" So I opened a spreadsheet, wrote each of them their own guide, and I still check in with the ones who started."},
+    {"h": "New here?", "p": "Pick any build, watch the reel, and grab the code and circuit from GitHub. If you are stuck or don't know where to begin, DM me :3"}
   ],
 
   aboutJourney: [
-    { h: "What it is", p: "My self-improvement channel, where I try random things and see what happens. Whatever I'm curious about that week, I test it on camera." },
-    { h: "The one that blew up", p: [
-      "A 7-day video editing challenge while I was learning DaVinci Resolve. It brought the channel most of its views and subscribers, and people still ask for more.",
-      "Day 1 got 28k views, Day 2 got 17k, Day 3 got 22k, and Day 4 reached 66k. Day 4 was my first ever edit in DaVinci Resolve."
-    ] },
-    { h: "Other things I've tried", list: [
-      "75 Hard, which I kept up for 16 days before I gave up",
-      "A full day without the internet",
-      "Finishing a book chapter in one day, and learning a coin trick in one day",
-      "Book reviews, exam tips and note-taking tips"
-    ] },
-    { h: "Why I keep it going", p: "Plenty of people asked for more editing videos, but I mostly run this channel for the fun of it. It's my excuse to try things, explore whatever I'm curious about, and see what sticks. And I'm not stopping." }
+    {"h": "Why I started it", "p": "After the July Movement in 2024, I couldn't stop thinking that it could have been me who died. My whole life I had been studying and saving everything else for the future. Then it hit me that the future might not even come. So I decided to make my future my present, and started doing whatever came to my mind, on camera."},
+    {"h": "Behind the scenes", "p": ["The one that blew up was a 7-day video editing challenge. I was learning DaVinci Resolve and posting whatever I learned that day. Day 4 was my first ever edit, and people still ask me how I got there in 4 days.", "Not everything went that well. I tried 75 Hard and gave up after 16 days. But I survived a full day without the internet, and I can do a pretty decent coin trick now."]}
   ],
   journeyFavorite: { label: "Watch my favorite edit", url: "https://www.instagram.com/reel/DKjc2SMRfMX/" },
 
@@ -597,8 +585,8 @@ window.DATA = {
     .grid .card .thumb .tag { font-size: 0.5rem; padding: 0.1rem 0.3rem; }
   }
   @media (min-width: 760px) {
-    .card.feature { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-    .card.feature .thumb { aspect-ratio: auto; min-height: 17rem; max-height: 22rem; height: 100%; border-bottom: 0; border-right: 3px solid var(--board-dark); }
+    .card.feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .card.feature .thumb { aspect-ratio: 16 / 9; min-height: 0; max-height: none; height: 100%; border-bottom: 0; border-right: 3px solid var(--board-dark); }
     .feature .body { align-content: center; padding: 1.3rem 1.5rem; }
     .plats { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
   }
@@ -711,6 +699,8 @@ window.DATA = {
   .sheet .txt p { color: #d6e3df; }
   .sheet .txt p + p { margin-top: 0.55rem; }
   .sheet .lead { color: var(--silk-dim); }
+  .card.feature .thumb.cover { background: var(--oled); }
+  .card.feature .thumb.cover img { width: 100%; height: 100%; object-fit: cover; object-position: left center; display: block; }
   .media.wide { aspect-ratio: 16 / 9; overflow: hidden; }
   .media.wide img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border: 0; margin: 0; }
   .actions.top { margin: 0.7rem 0 0.4rem; }
@@ -1236,7 +1226,10 @@ window.DATA = {
   }
   function featureBox(key, item, sec) {
     var c = el("button", "card feature"); c.type = "button";
-    var th = el("div", "thumb"); th.appendChild(artNode("hub", key)); c.appendChild(th);
+    var th = el("div", "thumb cover");
+    if (item.wide) { var ci = el("img"); ci.src = item.wide; ci.alt = item.title + " cover"; ci.decoding = "async"; ci.onerror = function () { th.replaceChild(artNode("hub", key), ci); }; th.appendChild(ci); }
+    else th.appendChild(artNode("hub", key));
+    c.appendChild(th);
     var b = el("div", "body");
     b.appendChild(el("span", "title", item.title));
     b.appendChild(el("span", "line", item.line));
@@ -1278,8 +1271,8 @@ window.DATA = {
 
   /* ---------- Mi Robo ---------- */
   var s1 = section("mirobo", "Mi Robo", D.notes.mirobo);
-  featureBox("mirobo", { title: "Mi Robo", art: "hub", artA: "mirobo", line: "A Bangla robotics channel. Every build above lives here.", countLabel: "followers across YouTube, Instagram and TikTok", story: D.aboutMiRobo, platforms: "mirobo",
-    links: [{ label: "All builds on GitHub", url: "https://github.com/mi-robo/Mi-Robo-Projects" }, { label: "Most viewed reel", url: D.topReel.url }] }, s1);
+  featureBox("mirobo", { title: "Mi Robo", wide: "cover-mirobo.jpg", line: "A Bangla robotics channel by a beginner, for beginners. Builds, code, mistakes and everything I go through on the way. We are in this together.", countLabel: "followers across YouTube, Instagram and TikTok", story: D.aboutMiRobo, platforms: "mirobo",
+    links: [{ label: "Most viewed reel", url: D.topReel.url }, { label: "All builds on GitHub", url: "https://github.com/mi-robo/Mi-Robo-Projects" }] }, s1);
 
   /* ---------- Side quests ---------- */
   var s8 = section("side", "Side Quests", D.notes.side);
@@ -1287,7 +1280,7 @@ window.DATA = {
 
   /* ---------- Omi's Journey ---------- */
   var s2 = section("journey", "Omi's Journey", D.notes.journey);
-  featureBox("journey", { title: "Omi's Journey", art: "hub", artA: "journey", line: "My English self-improvement channel. Silly challenges, real attempts.", countLabel: "followers across YouTube and Instagram", story: D.aboutJourney, platforms: "journey",
+  featureBox("journey", { title: "Omi's Journey", wide: "cover-journey.jpg", line: "My English self-improvement channel. I pick something I'm curious about, try it on camera and see what happens. Follow along to bring more chaos in the world.", countLabel: "followers across YouTube and Instagram", story: D.aboutJourney, platforms: "journey",
     links: D.journeyFavorite ? [D.journeyFavorite] : [] }, s2);
 
   /* ---------- Events, academics, trophies ---------- */
@@ -1391,6 +1384,12 @@ window.DATA = {
       if (ma2.childNodes.length) body.appendChild(ma2);
     }
     if (it.type === "app") body.appendChild(el("p", "ainote", D.aiNote));
+    if (it.platforms) {
+      body.appendChild(platformBlocks(it.platforms));
+      var pa = el("div", "actions top");
+      (it.links || []).forEach(function (l, i) { pa.appendChild(ext(el("a", i === 0 ? "btn" : "btn alt", l.label), l.url)); });
+      if (pa.childNodes.length) body.appendChild(pa);
+    }
     var tx = el("div", "txt");
     (it.story || []).forEach(function (s) {
       if (s.img) { var fg = el("figure", "fig"), fi = el("img"); fi.src = s.img; fi.alt = s.cap || ""; fi.loading = "lazy"; fg.appendChild(fi); if (s.cap) fg.appendChild(el("figcaption", "", s.cap)); tx.appendChild(fg); return; }
@@ -1401,7 +1400,6 @@ window.DATA = {
     });
     (it.text || []).forEach(function (p) { tx.appendChild(el("p", "", p)); });
     body.appendChild(tx);
-    if (it.platforms) body.appendChild(platformBlocks(it.platforms));
     if (it.live === "chess") {
       var r = el("div", "ratings"); body.appendChild(r);
       onLive(function () {
@@ -1416,7 +1414,7 @@ window.DATA = {
     else if (it.build) acts.appendChild(ext(el("a", "btn", "How to build it"), it.build));
     if (!madeItem) (it.reels || []).forEach(function (rl) { acts.appendChild(ext(el("a", "btn alt", rl.label), rl.url)); });
     if (it.youtube) acts.appendChild(ext(el("a", "btn alt", "Full video"), it.youtube));
-    if (!madeItem) (it.links || []).forEach(function (l, i) { acts.appendChild(ext(el("a", (!it.build && i === 0) ? "btn" : "btn alt", l.label), l.url)); });
+    if (!madeItem && !it.platforms) (it.links || []).forEach(function (l, i) { acts.appendChild(ext(el("a", (!it.build && i === 0) ? "btn" : "btn alt", l.label), l.url)); });
     if (acts.childNodes.length) body.appendChild(acts);
     document.documentElement.classList.add("locked");
     if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
