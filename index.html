@@ -500,8 +500,8 @@ window.DATA = {
     .grid .card .bigstats { gap: 0.3rem 0.8rem; }
     .grid .card .bigstats b { font-size: 2.1rem; }
     .grid .card .bigstats small { font-size: 0.72rem; }
-    .grid .card .thumb .tags { top: 0.3rem; left: 0.3rem; right: 0.3rem; gap: 0.2rem; }
-    .grid .card .thumb .tag { font-size: 0.5rem; padding: 0.1rem 0.3rem; }
+    .card .cardtags { gap: 0.25rem; }
+    .card .cardtags .tag { font-size: 0.5rem; padding: 0.1rem 0.3rem; }
   }
   @media (min-width: 760px) {
     .card.feature { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -543,6 +543,7 @@ window.DATA = {
   .weekly { margin-top: 0.35rem; font-family: var(--label); font-size: 0.6rem; color: var(--gold); line-height: 1.5; }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .card .cardtags { position: static; margin: 0 0 0.1rem; min-width: 0; max-width: 100%; }
   .tag { font-family: var(--label); font-size: 0.6rem; padding: 0.15rem 0.4rem; background: var(--gold); color: var(--gold-ink); box-shadow: 2px 2px 0 var(--board-dark); }
   .tag.cyan { background: var(--pixel); color: var(--board-deep); }
   .tag.mint { background: var(--mint); color: #08281a; }
@@ -1112,9 +1113,9 @@ window.DATA = {
     var c = el("button", "card"); c.type = "button";
     var kind = item.type === "app" ? [{ t: "App", cls: "kind" }] : item.type === "hardware" ? [{ t: "Hardware", cls: "kind" }] : [];
     var th = thumb(item), tg = tagList(item, kind.concat(extraTags || []));
-    if (tg.childNodes.length) th.appendChild(tg);
     c.appendChild(th);
     var b = el("div", "body");
+    if (tg.childNodes.length) { tg.classList.add("cardtags"); b.appendChild(tg); }
     b.appendChild(el("span", "title", item.title));
     if (item.line) b.appendChild(el("span", "line", item.line));
     if (item.stat) b.appendChild(el("span", "weekly", item.stat));
@@ -1266,8 +1267,8 @@ window.DATA = {
     var r0 = dsv.querySelector("rect"); if (r0) th.style.background = r0.getAttribute("fill");
     th.appendChild(dsv);
     var tg = el("div", "tags"); tg.appendChild(el("span", "tag " + (d.done ? "mint" : "cyan"), d.done ? "Done" : "Delusion"));
-    th.appendChild(tg); c.appendChild(th);
-    var b = el("div", "body"); b.appendChild(el("span", "title", d.t)); if (d.sub) b.appendChild(el("span", "line", d.sub));
+    c.appendChild(th);
+    var b = el("div", "body"); tg.classList.add("cardtags"); b.appendChild(tg); b.appendChild(el("span", "title", d.t)); if (d.sub) b.appendChild(el("span", "line", d.sub));
     if (d.progress) {
       var pct = Math.min(100, Math.round(have / d.progress * 100));
       var bar = el("div", "bar"), fill = el("i"); fill.style.width = pct + "%"; bar.appendChild(fill);
