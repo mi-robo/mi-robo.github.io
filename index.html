@@ -104,14 +104,13 @@ window.DATA = {
     { t: "{an} {age} year old idiot.", img: "blur.jpg" },
     { t: "A robotics nerd who's still figuring it all out.", img: "books.jpg" },
     { t: "Omi v1.0. Still updating.", img: "kid.jpg" },
-    { t: "Loves his cycle, even in the rain.", img: "cycle.jpg" },
     { t: "Always glazes Luffy.", img: "luffy.jpg" }
   ],
 
   notes: {
     mirobo: "The platform featuring all these builds, and the place where I nerd out.",
     journey: "Where I try new things, set silly challenges, and beat my own records.",
-    made: "Things I made. Some of them even work (somehow).",
+    made: "My babiesss (they don't bite, click them and hear their stories)",
     trophies: "The \"sort of\" is doing a lot of work here.",
     trophiesEarly: "Plus a pile of school recitation prizes through Class 8 that never came with a certificate.",
     academics: "Grades, schools and the boring-but-important bits.",
@@ -148,169 +147,16 @@ window.DATA = {
   aiNote: "I design the features and structure, and use AI-assisted coding to write the code.",
 
   made: [
-    {
-      title: "Mi Robo Me", type: "app", icon: "icon-me.png", iconBg: "#e9ecf5", img: "app-me.jpg", shot: true,
-      line: "My habits, time, studies, faith and memories in one place.",
-      story: [
-        { h: "What it is", p: "A personal app I designed to track my whole life from one screen instead of ten separate apps. It runs in the browser, installs on a phone like a normal app, works offline, and syncs between my phone and PC." },
-        { h: "What it does", list: [
-          "Days and Habits: daily tasks, habit streaks and a mood check-in.",
-          "Time tracking: I log my 24 hours and tag each activity as good, neutral or waste, and as screen time or not. Charts show where my time actually goes, hour by hour and day by day.",
-          "Logs: rating progress (like chess), daily amounts (like water), fixed-length challenges with daily goals (like 75 Hard), and roadmaps for big goals like SAT prep, split into units, lessons and smaller parts as deep as needed.",
-          "Ibadah: salah tracking with prayer times, plus a zikr and amal tracker with a tap counter, Arabic text, hadith references and points to keep me consistent.",
-          "Journal: a notebook, a wishlist, and Persona, an encrypted diary about the people in my life.",
-          "Rooms: money, savings, medicine courses, deadlines with countdowns, an F1 journal, a mood jar and a task board."
-        ] },
-        { h: "How it's built", list: [
-          "One HTML file in plain JavaScript, with no frameworks and no server, hosted free on GitHub Pages.",
-          "Data lives on the device and syncs through a private GitHub Gist. A merge system combines changes from different devices instead of overwriting them, and keeps version history so I can roll back to any day.",
-          "Private journal entries are encrypted on the device with AES-GCM before they're saved anywhere.",
-          "Pixel-art design with full light and dark mode."
-        ] },
-        { h: "Why I made it", p: "I wanted to see my life clearly: how I spend my time, whether I'm keeping my habits and prayers, and how far I've come on long goals. Every feature came from something I actually needed day to day." },
-        { h: "About the screenshot", p: "It holds private journals, so the screenshot is a fresh, empty copy." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Me" }, { label: "Code", url: "https://github.com/mi-robo/Me" }]
-    },
-    {
-      title: "Robo Duel", type: "app", icon: "icon-duel.png", iconBg: "#1b2636", img: "app-duel.jpg", shot: true,
-      line: "Admission prep, but it's a fight.",
-      stat: "23,916 questions, 6 subjects, 133 chapters",
-      story: [
-        { h: "Why I made it", p: "My best friend and I were preparing for admission from the same chapters and kept racing to see who finished first. So I built Robo Duel, a question bank where we can duel each other on any chapter. One of us sends a challenge, we either start together live or each play whenever we're free, and the app shows who won and where each of us slipped." },
-        { h: "The questions", p: "Real previous admission, board and textbook questions. I converted my guidebook PDFs into a database of 23,916 MCQs across 6 subjects and 133 chapters." },
-        { h: "What it does", list: [
-          "Duels: live (start together) or async (play anytime before a deadline), plus a time attack mode where the lowest total time wins.",
-          "Practice: timed exams, one question at a time with instant answers and explanations, and time attack with personal records.",
-          "Smart filters: pick a chapter, a target (medical, varsity, engineering) or a specific university's past questions.",
-          "Revision: every wrong answer and saved question gets its own revision list.",
-          "Sync: progress follows you across phone and PC, and it installs like an app."
-        ] },
-        { h: "Built with", p: "HTML, CSS, JavaScript, Firebase and GitHub Pages." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Duel" }, { label: "Code", url: "https://github.com/mi-robo/Duel" }]
-    },
-    {
-      title: "Mi Robo Shelf", type: "app", icon: "icon-shelf.png", iconBg: "#16122a", img: "app-shelf.jpg", shot: true,
-      line: "Everything I watch and read, in one shelf.",
-      story: [
-        { h: "Why I made it", p: "I kept losing track of my watchlist and reading list across different apps and notes, so I built one place for all of it." },
-        { h: "What it does", list: [
-          "Six categories: Movies, Series, Manga & Co (manga, manhwa, manhua), Books, Videos and Essays. Movies and series are also tagged as Anime, Live action or Animation.",
-          "Status flow: Wanna, In progress, Completed, Reviewed, plus Dropped.",
-          "Progress tracking: a +1 button for episodes, chapters or pages, with season support for shows that are still airing.",
-          "Find: type a title and it fills in the cover, the creator and the episode or chapter count from open databases like TVMaze, MangaDex, Jikan, Open Library and Google Books. Bangla books work too.",
-          "Ratings, reviews and favorites, with monthly, yearly and all-time recaps you can share.",
-          "Book covers: books without a photo get a generated book-style cover in a color you pick."
-        ] },
-        { h: "How it's built", list: [
-          "A single-file web app with no framework, hosted free on GitHub Pages.",
-          "Your shelf is saved on your device and syncs across devices through your own private GitHub Gist, so there's no server and no account system.",
-          "It installs like a normal app on your phone and works in both light and dark mode.",
-          "A read-only link lets friends look through your shelf and copy anything they like into theirs."
-        ] },
-        { h: "Fun fact", p: "The book count in Side Quests comes live from my own shelf." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Shelf" }, { label: "Code", url: "https://github.com/mi-robo/Shelf" }]
-    },
-    {
-      title: "Robomath", type: "app", icon: "icon-robomath.png", iconBg: "#0e141b", img: "app-robomath.jpg", shot: true,
-      line: "Speed math and digit memory, with daily streaks.",
-      story: [
-        { h: "What it is", p: "A speed math and number memory trainer I built to sharpen my mind with daily practice. It is built around streaks, so showing up every day matters as much as the score." },
-        { h: "What it does", list: [
-          "Math: Zetamac-style arithmetic (add, subtract, multiply, divide) in 60 or 120 second rounds. It uses a number keypad only, so I never have to tap a box to type.",
-          "Memory: digits flash on screen and I type them back. Each round adds one digit until I miss.",
-          "Profile: my daily streak, best scores for today and all time, and session counts. A year calendar shows every day I practiced.",
-          "Everything else: light and dark mode, cross-device sync with GitHub Gist, and a layout that works on phone and PC. It installs like an app from the browser."
-        ] },
-        { h: "How it's built", p: "A single HTML page with no backend. Scores live in the browser and sync through a private Gist. I wanted a math and memory app without the clutter, so I made my own." }
-      ],
-      links: [{ label: "Open app", url: "https://mi-robo.github.io/Robomath" }, { label: "Code", url: "https://github.com/mi-robo/Robomath" }]
-    },
-    {
-      title: "NFC business card", type: "hardware", badge: "Day 12", img: "nfc-tap.jpg", gallery: ["nfc-card.jpg"],
-      line: "Tap it on a phone and this page opens.",
-      story: [
-        { h: "What it does", p: "A card with an NTAG213 NFC sticker. Tap it on a phone and this portfolio opens, no app needed." },
-        { h: "Why I made it", p: "I wanted one tap that shows everything I do. A tag holds one link, so I built this site to be that one link." },
-        { h: "What broke", p: "My first cards turned out to be 125 kHz cards, which phones can't read at all. I switched to NTAG213 stickers. On top of an old card with its own coil, the sticker read slower, so placement mattered." },
-        { h: "What I learned", p: "How NFC tags store a link, and why MIFARE Classic and 125 kHz cards don't work as phone link cards." }
-      ],
-      build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/NFC_Business_Card_Day_12",
-      reels: [{ label: "Watch the reel", url: "https://www.instagram.com/reel/DfKGYqRyy42/" }]
-    },
-    {
-      title: "Reaction timer", type: "hardware", badge: "Day 11", github: "Reaction_Timer_Day_11",
-      line: "How fast are you, in milliseconds?",
-      story: [
-        { h: "What it does", p: "An LED lights up, you react, and the OLED shows your reaction time in milliseconds." },
-        { h: "How you play", p: "It works with both a push button and a touch sensor." }
-      ],
-      build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Reaction_Timer_Day_11",
-      reels: [{ label: "Watch the reel", url: "https://www.instagram.com/reel/De3aikgSiBV/" }]
-    },
-    {
-      title: "Robot eyes keychain", type: "hardware", badge: "Day 10", status: "ongoing", github: "Day 10: OLED Keychain",
-      line: "Animated robot eyes you can carry.",
-      story: [
-        { h: "What it is", p: "Animated robot eyes on an OLED using the FluxGarage RoboEyes library, on an ESP32-C3 Super Mini with a TTP223 touch sensor." },
-        { h: "The plan", p: "Tap to show the time and date from a DS3231 RTC, battery powered with a TP4056 charger, in a flat keychain size." },
-        { h: "Decisions I made", p: [
-          "I dropped WiFi after my home hidden-SSID network and my phone hotspot both failed to connect, so the time will come from the RTC instead.",
-          "I dropped shake reactions because they would trigger all the time while it is being carried."
-        ] }
-      ],
-      build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%2010%3A%20OLED%20Keychain",
-      reels: [{ label: "Watch the reel", url: "https://www.instagram.com/reel/Dd0zuf8Sy7p/" }]
-    },
-    {
-      title: "Line follower robot", type: "hardware", badge: "Day 8 and 9", tags: ["PID tuning: ongoing"], img: "lfr.jpg", gallery: ["lfr-driver.jpg"],
-      line: "My first robot. It follows the line. Mostly.",
-      story: [
-        { h: "What it is", p: "The first robot I ever built: a wooden chassis, 2 N20 500RPM motors, an 8-channel TCRT5000 sensor array, a ball caster and an L298N driver." },
-        { h: "Where it stands", p: "The bang-bang (threshold) version works and follows a curved track. PID tuning is still in progress." },
-        { h: "What broke", p: "I tried to rebuild it with an ESP32 and a TB6612FNG driver on a perfboard for PID. Both boards were damaged, so I did not compete." },
-        { h: "What I learned", p: "Test power and wiring before connecting expensive boards." }
-      ],
-      reels: [
-        { label: "Progress: Day 8", url: "https://www.instagram.com/reel/DdgmNJUSNRo/" },
-        { label: "Progress: Day 9", url: "https://www.instagram.com/reel/DdvQBi8yMAR/" }
-      ]
-    },
-    {
-      title: "Bangla lyrics on OLED", type: "hardware", badge: "Day 6 and 7", github: "Day 6: Lyrics Display in Oled",
-      line: "The OLED can't print Bangla, so I drew it.",
-      story: [
-        { h: "What it does", p: "Shows song lyrics on a small OLED, in sync with the music." },
-        { h: "The problem", p: "The OLED library can't print Bangla text." },
-        { h: "What I did", p: [
-          "I started with English lyrics (Day 6), then moved to Bangla (Day 7).",
-          "I wrote each Bangla line by hand as an image, sized it to 128x64 in Photopea, converted it into a bitmap array, and timed it to the song on an SSD1306 OLED."
-        ] },
-        { h: "What happened", p: "It became my most viewed video: 470k views and 52k likes. Viewers rebuilt it from the repo and messaged me about it." }
-      ],
-      build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%207%3A%20Bangla%20Lyrics%20Display",
-      reels: [
-        { label: "Bangla reel (Day 7)", url: "https://www.instagram.com/reel/DdYf9A4yQhk/" },
-        { label: "English reel (Day 6)", url: "https://www.instagram.com/reel/DdVjwiTSueN/" }
-      ],
-      links: [{ label: "Day 6 code", url: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%206%3A%20Lyrics%20Display%20in%20Oled" }]
-    },
-    {
-      title: "Temperature and humidity monitor", type: "hardware", badge: "Day 5", github: "Temperature-humidity-monitor",
-      line: "Live readings on a tiny screen.",
-      story: [
-        { h: "What it does", p: "Reads temperature and humidity with a DHT11 or DHT22 sensor and shows them live on an SSD1306 OLED." },
-        { h: "How I built it", p: "I built and tested it in Wokwi first. The folder has the README, circuit diagram and code." },
-        { h: "What broke", p: [
-          "The OLED chip in the simulator didn't match, so I replaced it with a true SSD1306.",
-          "The screen showed upside down, which I fixed with setRotation(2)."
-        ] }
-      ],
-      build: "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Temperature-humidity-monitor",
-      reels: [{ label: "Watch the reel", url: "https://www.instagram.com/reel/DdTAijFyDMH/" }]
-    }
+    {"title": "Mi Robo Me", "type": "app", "icon": "icon-me.png", "iconBg": "#e9ecf5", "line": "An app where I run my whole life: tasks, habits, money, even my diary.", "story": [{"h": "Why I made it", "p": "I always wanted an aesthetic journal, but I don't trust my handwriting. So I made a digital one. Then the rest of my life moved in too."}, {"h": "What's inside", "ol": ["Everyday needs like tasks, habits, streaks, important dates, deadlines and so on.", "Progressive and competitive logs for games, health goals, prayers and whatever else I wish to track.", "Journals, notebooks, a wishlist, a mood jar and an encrypted diary that nobody gets to read.", "A money tracker for both savings and spending."]}, {"h": "How it works", "p": "One HTML file, no server. It works offline, syncs between my phone and PC, and encrypts my private entries."}], "links": [{"label": "Open app", "url": "https://mi-robo.github.io/Me"}, {"label": "Code", "url": "https://github.com/mi-robo/Me"}], "wide": "app-me-wide.jpg"},
+    {"title": "Robo Duel", "type": "app", "icon": "icon-duel.png", "iconBg": "#1b2636", "line": "Challenge your friend to an exam on the same chapter. Let's flex our scores gang :P", "stat": "23,916 questions, 6 subjects, 133 chapters", "story": [{"h": "Why I made it", "p": "My best friend and I were studying the same chapters for admission and kept racing to see who finished first. So I made it official."}, {"h": "What's inside", "ol": ["Duels on any chapter. Start together live, or play whenever you're free before the deadline. The app shows who won and where each of you slipped.", "23,916 real questions from past admission exams, board exams and textbooks, all pulled out of my guidebook PDFs.", "Solo practice with instant answers, for when your rival is busy.", "A revision list of everything you got wrong."]}, {"h": "How it works", "p": "HTML, JavaScript and Firebase, which keeps the live duels in sync. It works on both phone and PC."}], "links": [{"label": "Open app", "url": "https://mi-robo.github.io/Duel"}, {"label": "Code", "url": "https://github.com/mi-robo/Duel"}], "wide": "app-duel-wide.jpg"},
+    {"title": "Mi Robo Shelf", "type": "app", "icon": "icon-shelf.png", "iconBg": "#16122a", "line": "Tracks everything I watch and read. I don't wanna forget where I stopped.", "story": [{"h": "Why I made it", "p": "I kept losing track of what I was watching and reading across different apps and notes, so I made one place for all of it."}, {"h": "What's inside", "ol": ["Shelves for movies, series, manga, books, videos and essays.", "Type the title and click find, and it will find the content for you. Works with almost any book, movie or series (almost :3)", "A +1 button for ongoing media, so you know where you stopped.", "Ratings, reviews and a recap of your month or year to share."]}, {"h": "How it works", "p": "One HTML file, no server and no sign-up. It syncs through your own private GitHub Gist, and a read-only link lets friends look through your shelf."}, {"h": "Fun fact", "p": "The book count in Side Quests comes live from my own shelf."}], "links": [{"label": "Open app", "url": "https://mi-robo.github.io/Shelf"}, {"label": "Code", "url": "https://github.com/mi-robo/Shelf"}], "wide": "app-shelf-wide.jpg"},
+    {"title": "Robomath", "type": "app", "icon": "icon-robomath.png", "iconBg": "#0e141b", "line": "A cleaner version of Zetamac (speed math) and memory games, just to feed my boredom.", "story": [{"h": "Why I made it", "p": "I like Zetamac, but I wanted something cleaner, with a memory game in it too. So I made my own."}, {"h": "What's inside", "ol": ["Speed math: add, subtract, multiply and divide as many as you can in 60 or 120 seconds.", "Digit memory: numbers flash on the screen and you type them back. One more digit every round, until you miss.", "A daily streak and your best scores, with a calendar of every day you practiced."]}, {"h": "How it works", "p": "One HTML page, no server. Your scores stay in your browser and sync through a private GitHub Gist."}], "links": [{"label": "Open app", "url": "https://mi-robo.github.io/Robomath"}, {"label": "Code", "url": "https://github.com/mi-robo/Robomath"}], "wide": "app-robomath-wide.jpg"},
+    {"title": "NFC business card", "type": "hardware", "badge": "Day 12", "img": "nfc-tap.jpg", "line": "Tap it on a phone and this page opens.", "story": [{"h": "Why I made it", "p": "I wanted one tap that shows everything I do. The sticker can hold only one link, so I built this whole site to be that link. Yes, the card came first."}, {"h": "Behind the scenes", "p": "My first cards were 125 kHz, and phones can't read those at all. Turns out not every card that looks like an NFC card is one. So I bought stickers and put one on an old card, but that card had its own coil inside and made it slower to read. I had to find the right spot for it."}, {"h": "How it works", "p": "There's an NFC sticker (NTAG213) on the card. I wrote one link on it with an NFC app. Now anyone can tap it with their phone and this site opens, without installing anything."}], "build": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/NFC_Business_Card_Day_12", "reels": [{"label": "Watch the reel", "url": "https://www.instagram.com/reel/DfKGYqRyy42/"}], "wide": "nfc-wide.jpg"},
+    {"title": "Reaction timer", "type": "hardware", "badge": "Day 11", "github": "Reaction_Timer_Day_11", "line": "How fast are you, in milliseconds?", "story": [{"h": "Why I made it", "p": "I was bored, I saw the components lying there, and I was like, hmmm, let's play around a lil bit. I asked AI for ideas, it gave me a list, and I liked the reaction timer. Give a man an ESP32 and he will forget to give his brain a rest XD"}, {"h": "Behind the scenes", "p": ["No drama in this one, it took me about an hour. A button or a touch sensor would have been enough, but I had both, so why not?", "I also learned something about the touch sensor. One side has a fingerprint drawn on it, so I thought you could only touch it there. But wow, the blank side at the back works too! That's the side you see in the photo."]}, {"h": "How it works", "p": "Wait for the LED. It lights up after a random 2 to 5 seconds, and you hit the button or the sensor as fast as you can. The screen shows your time in milliseconds and keeps your best one. Press too early and it says \"FOUL!\""}], "build": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Reaction_Timer_Day_11", "reels": [{"label": "Watch the reel", "url": "https://www.instagram.com/reel/De3aikgSiBV/"}], "wide": "reaction-wide.jpg"},
+    {"title": "Robot eyes keychain", "type": "hardware", "badge": "Day 10", "status": "ongoing", "github": "Day 10: OLED Keychain", "line": "Animated robot eyes you can carry.", "story": [{"h": "Why I made it", "p": "The first idea was a desk buddy with robot eyes. Then I saw a reel where someone put robot eyes on a keychain, and that made more sense for me. I'm always running on a schedule, and I was tired of pulling out my phone every time I needed the time."}, {"h": "Behind the scenes", "p": ["The breadboard version worked, so I posted an update, bought a perfboard and a battery, and started planning. Time, prayer reminders, maybe a pomodoro timer. I couldn't decide.", "Then I put it all together and it was way too heavy and too big for a keychain. That's when I realized why the guy in the reel only added the eyes XD. I haven't given up though. Maybe a 3D printed case, maybe fewer parts. I'll figure it out."]}, {"h": "How it works", "p": "An ESP32-C3 runs the eyes on a tiny screen. They blink, look around and change moods on their own. Tap the touch sensor and it shows the time and date. Hold it, like petting, and it laughs. Let go and it gets angry."}], "build": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%2010%3A%20OLED%20Keychain", "reels": [{"label": "Watch the reel", "url": "https://www.instagram.com/reel/Dd0zuf8Sy7p/"}], "wide": "keychain-wide.jpg"},
+    {"title": "Line follower robot", "type": "hardware", "badge": "Day 8 and 9", "tags": ["PID tuning: ongoing"], "img": "lfr.jpg", "line": "My first robot. It follows the line. Mostly.", "story": [{"h": "Why I made it", "p": "At the BUET Robo Carnival, a tiny car went flying past me, following a black line. I had never heard of a line follower before, but I couldn't move from the spot. I wanted one of my own."}, {"h": "Behind the scenes", "p": ["I signed up for a line follower competition before I had ever built a robot. The simple version worked, even on curves. Then I got greedy and tried to rebuild it for PID, and burned the ESP32 and the motor driver while soldering.", "I replaced both and got it running again. After a week of 2-hour sleep, I was tuning it through the night and fell asleep on the floor beside it. I woke up and the competition was gone.", "Weirdly, I felt relieved. The robot followed its line, and that was the first prize for me."]}, {"h": "How it works", "p": "Eight sensors under the robot look for the black line. When it drifts off, the wheels steer it back. That simple version is called bang-bang. PID, the smoother one, is still on my list."}], "reels": [{"label": "Progress: Day 8", "url": "https://www.instagram.com/reel/DdgmNJUSNRo/"}, {"label": "Progress: Day 9", "url": "https://www.instagram.com/reel/DdvQBi8yMAR/"}], "wide": "lfr-wide.jpg"},
+    {"title": "Bangla lyrics on OLED", "type": "hardware", "badge": "Day 6 and 7", "github": "Day 6: Lyrics Display in Oled", "line": "A tiny screen that sings along.", "story": [{"h": "Why I made it", "p": "I saw a video of song lyrics on a tiny screen going viral and immediately thought, \"That's EASY.\" So I went to make one."}, {"h": "Behind the scenes", "p": ["English was easy. Not as easy as I thought, but still easy. Then I tried Bangla, and lord have mercy. The screen can't print Bangla at all, so I had to turn every line into a picture and somehow make it all fit in the tiny memory my Arduino had.", "Then came the timing. I used a website to sync the lyrics, but it was always slightly off, and here milliseconds matter. So I timed every line by hand in DaVinci Resolve. It took two whole episodes of my series to get it right. I never expected it to blow up like that."]}, {"h": "How it works", "p": "Every lyric is a 128x64 picture stored on the Arduino, and the code knows exactly when to show each one. I press start and play the song at the same time. An MP3 module was too expensive, but the code is ready for the day I get one :3"}], "build": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%207%3A%20Bangla%20Lyrics%20Display", "reels": [{"label": "Bangla reel (Day 7)", "url": "https://www.instagram.com/reel/DdYf9A4yQhk/"}, {"label": "English reel (Day 6)", "url": "https://www.instagram.com/reel/DdVjwiTSueN/"}], "links": [{"label": "Day 6 code", "url": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Day%206%3A%20Lyrics%20Display%20in%20Oled"}], "img": "bangla-lyrics.jpg", "wide": "lyrics-wide.jpg"},
+    {"title": "Temperature and humidity monitor", "type": "hardware", "badge": "Day 5", "github": "Temperature-humidity-monitor", "line": "Live readings on a tiny screen.", "story": [{"h": "Why I made it", "p": "I was just starting out and joined a robotics workshop where we had to build one of these. I wanted my own, with my own Arduino."}, {"h": "Behind the scenes", "p": ["The instructions at the workshop confused my whole team. I had played with this stuff a little before, so with some trial and error I got ours built, but the code they gave us never worked properly.", "That bugged me. So I came home, hunted down the sensor and made it again. This time the code was easy, and I learned most of my sensor basics from this one little monitor."]}, {"h": "How it works", "p": "A small blue sensor (DHT11) feels the air. Every 2 seconds the Arduino asks it for the temperature and humidity, and shows both on the screen."}], "build": "https://github.com/mi-robo/Mi-Robo-Projects/tree/main/Temperature-humidity-monitor", "reels": [{"label": "Watch the reel", "url": "https://www.instagram.com/reel/DdTAijFyDMH/"}], "img": "temp-humidity.jpg", "wide": "temp-wide.jpg"}
   ],
 
   trophies: [
@@ -865,6 +711,13 @@ window.DATA = {
   .sheet .txt p { color: #d6e3df; }
   .sheet .txt p + p { margin-top: 0.55rem; }
   .sheet .lead { color: var(--silk-dim); }
+  .media.wide { aspect-ratio: 16 / 9; overflow: hidden; }
+  .media.wide img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border: 0; margin: 0; }
+  .actions.top { margin: 0.7rem 0 0.4rem; }
+  .olist { margin: 0.2rem 0 0; padding: 0; list-style: none; counter-reset: ol; display: grid; gap: 0.45rem; }
+  .olist li { counter-increment: ol; position: relative; padding-left: 2rem; color: #d6e3df; }
+  .olist li::before { content: counter(ol); position: absolute; left: 0; top: 0.05em; min-width: 1.45rem; height: 1.45rem; display: grid; place-items: center; background: var(--gold); color: #2a1f00; font-family: var(--head); font-size: 1.05rem; line-height: 1; box-shadow: 2px 2px 0 var(--board-dark); }
+  .tag.kind { background: var(--board-deep); color: var(--gold); border: 2px solid var(--gold); }
   .plist { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
   .plist li { position: relative; padding-left: 1.2rem; color: #d6e3df; }
   .plist li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.5rem; height: 0.5rem; background: var(--gold); }
@@ -1293,7 +1146,8 @@ window.DATA = {
 
   function card(item, extraTags) {
     var c = el("button", "card"); c.type = "button";
-    var th = thumb(item), tg = tagList(item, extraTags);
+    var kind = item.type === "app" ? [{ t: "App", cls: "kind" }] : item.type === "hardware" ? [{ t: "Hardware", cls: "kind" }] : [];
+    var th = thumb(item), tg = tagList(item, kind.concat(extraTags || []));
     if (tg.childNodes.length) th.appendChild(tg);
     c.appendChild(th);
     var b = el("div", "body");
@@ -1502,7 +1356,9 @@ window.DATA = {
     var inline = (it.story || []).some(function (s) { return s.img; });
     var imgs = inline ? [] : [].concat(it.img ? [it.img] : [], it.gallery || []);
     var embed = it.youtube ? ytEmbed(it.youtube) : "";
-    if (embed) {
+    if (it.wide) {
+      var mw = el("div", "media wide"), wi = el("img"); wi.src = it.wide; wi.alt = it.title; mw.appendChild(wi); body.appendChild(mw);
+    } else if (embed) {
       var m0 = el("div", "media"), f = el("iframe"); f.src = embed; f.title = it.title; f.allow = "encrypted-media; picture-in-picture"; f.allowFullscreen = true; m0.appendChild(f); body.appendChild(m0);
     } else if (imgs.length) {
       var m = el("div", "media"), main = el("img"); main.src = imgs[0]; main.alt = it.title; m.appendChild(main); body.appendChild(m);
@@ -1523,6 +1379,17 @@ window.DATA = {
     if (it.icon) { var tb = el("div", "titlebar"), ic = el("img"); ic.src = it.icon; ic.alt = ""; ic.style.background = it.iconBg || ""; tb.appendChild(ic); tb.appendChild(h); body.appendChild(tb); }
     else body.appendChild(h);
     if (it.line) body.appendChild(el("p", "lead", it.line));
+    var madeItem = it.type === "app" || it.type === "hardware";
+    if (madeItem) {
+      var ma2 = el("div", "actions top");
+      if (it.type === "app") (it.links || []).forEach(function (l, i) { ma2.appendChild(ext(el("a", i === 0 ? "btn" : "btn alt", l.label), l.url)); });
+      else {
+        (it.reels || []).forEach(function (rl) { ma2.appendChild(ext(el("a", "btn", rl.label), rl.url)); });
+        if (it.build) ma2.appendChild(ext(el("a", "btn alt", "How to build it"), it.build));
+        (it.links || []).forEach(function (l) { ma2.appendChild(ext(el("a", "btn alt", l.label), l.url)); });
+      }
+      if (ma2.childNodes.length) body.appendChild(ma2);
+    }
     if (it.type === "app") body.appendChild(el("p", "ainote", D.aiNote));
     var tx = el("div", "txt");
     (it.story || []).forEach(function (s) {
@@ -1530,6 +1397,7 @@ window.DATA = {
       if (s.h) tx.appendChild(el("h4", "", s.h));
       if (s.p) (Array.isArray(s.p) ? s.p : [s.p]).forEach(function (p) { tx.appendChild(el("p", "", p)); });
       if (s.list) { var ul = el("ul", "plist"); s.list.forEach(function (x) { ul.appendChild(el("li", "", x)); }); tx.appendChild(ul); }
+      if (s.ol) { var ol = el("ol", "olist"); s.ol.forEach(function (x) { ol.appendChild(el("li", "", x)); }); tx.appendChild(ol); }
     });
     (it.text || []).forEach(function (p) { tx.appendChild(el("p", "", p)); });
     body.appendChild(tx);
@@ -1544,10 +1412,11 @@ window.DATA = {
       });
     }
     var acts = el("div", "actions");
-    if (it.build) acts.appendChild(ext(el("a", "btn", "How to build it"), it.build));
-    (it.reels || []).forEach(function (rl) { acts.appendChild(ext(el("a", "btn alt", rl.label), rl.url)); });
+    if (madeItem) { /* buttons already placed under the one-liner */ }
+    else if (it.build) acts.appendChild(ext(el("a", "btn", "How to build it"), it.build));
+    if (!madeItem) (it.reels || []).forEach(function (rl) { acts.appendChild(ext(el("a", "btn alt", rl.label), rl.url)); });
     if (it.youtube) acts.appendChild(ext(el("a", "btn alt", "Full video"), it.youtube));
-    (it.links || []).forEach(function (l, i) { acts.appendChild(ext(el("a", (!it.build && i === 0) ? "btn" : "btn alt", l.label), l.url)); });
+    if (!madeItem) (it.links || []).forEach(function (l, i) { acts.appendChild(ext(el("a", (!it.build && i === 0) ? "btn" : "btn alt", l.label), l.url)); });
     if (acts.childNodes.length) body.appendChild(acts);
     document.documentElement.classList.add("locked");
     if (typeof sheet.showModal === "function") sheet.showModal(); else sheet.setAttribute("open", "");
