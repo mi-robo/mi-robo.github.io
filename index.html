@@ -169,14 +169,10 @@ window.DATA = {
   ],
 
   delusions: [
-    { art: "hub", t: "Start a channel to share my robotics journey.", sub: "Done: Mi Robo, where I build in public and in Bangla.", done: true },
-    { art: "hub", artA: "journey", t: "Start a space to share what I explore.", sub: "Done: Omi's Journey, where I document challenges, experiments and whatever I'm trying next.", done: true },
-    { art: "drone", t: "Build a mini drone.", sub: "Small, lightweight and easy to craft, something anyone could build at home." },
-    { art: "kart", t: "Build a go-kart.", sub: "Because I love cars, and one day I want to drive something I built myself." },
-    { t: "Explore at least 15 different fields.", sub: "Life is too big to spend on just one thing.", progress: 15, count: "fields" },
-    { t: "Help 100 curious minds get into robotics.", sub: "One beginner at a time, so nobody has to figure it out alone like I did.", progress: 100, count: "helped" },
-    { art: "med", t: "Make one medical test more affordable and efficient.", sub: "Just one to start. My family knows how much these tests cost." },
-    { art: "heart", t: "Turn Mi Robo into a nonprofit.", sub: "Free robotics education for kids, free resources for anyone who's curious, and competitions that light the spark I found at the Carnival." }
+    {"t": "Help 100 curious minds get into robotics.", "sub": "One beginner at a time, so nobody has to figure it out alone like I did.", "img": "delusion-minds.jpg", "alt": "Kids in a classroom looking at the Mi Robo eyes on a screen, with a light bulb over every head", "progress": 100, "count": "helped"},
+    {"t": "Turn Mi Robo into a nonprofit.", "sub": "Free robotics education for kids, free resources for anyone who's curious, and competitions that light the spark I found at the Carnival.", "img": "delusion-nonprofit.jpg", "alt": "Omi giving two thumbs up in front of a big pixel heart"},
+    {"t": "Make one medical test more affordable and efficient.", "sub": "Just one to start. My family knows how much these tests cost.", "img": "delusion-health.jpg", "alt": "Omi's breadboard circuit with a glowing heartbeat line running through the LED"},
+    {"t": "Travel the whole world.", "sub": "I have never even seen snow, and that is just one thing on the list.", "img": "delusion-world.jpg", "alt": "Omi on a rooftop pointing at the word TRAVEL standing on the horizon"}
   ],
 
   /* Sudoku numbers: update these by hand when they change */
@@ -407,9 +403,10 @@ window.DATA = {
   .rows-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--silk-dim); }
   /* Delusion cards */
   .grid.dreams { grid-template-columns: minmax(0, 1fr); }
-  .card.dream { flex-direction: row; }
-  .card.dream .thumb { flex: 0 0 38%; aspect-ratio: auto; min-height: 9.5rem; border-bottom: 0; border-right: 3px solid var(--board-dark); }
-  .card.dream .body { flex: 1 1 auto; min-width: 0; align-content: center; }
+  .card.dream { flex-direction: column; }
+  .card.dream .thumb { flex: none; width: 100%; aspect-ratio: 4 / 3; min-height: 0; }
+  .card.dream .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card.dream .body { flex: 1 1 auto; min-width: 0; }
   @media (min-width: 760px) { .grid.dreams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card.dream { cursor: default; }
   .card.dream:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
@@ -1202,10 +1199,14 @@ window.DATA = {
   D.delusions.forEach(function (d) {
     var c = el("div", "card dream" + (d.done ? " done" : "")), th = el("div", "thumb");
     var have = d.count === "fields" ? (D.fieldsExplored || []).length : d.count === "helped" ? D.peopleHelped : 0;
-    var dsv = d.count ? artNode("dots", { total: d.progress, lit: have }, d.count) : artNode(d.art || "hi", d.artA);
-    dsv.setAttribute("preserveAspectRatio", "xMidYMid meet");
-    var r0 = dsv.querySelector("rect"); if (r0) th.style.background = r0.getAttribute("fill");
-    th.appendChild(dsv);
+    if (d.img) {
+      var di = el("img"); di.src = d.img; di.alt = d.alt || d.t; di.loading = "lazy"; di.decoding = "async"; th.appendChild(di);
+    } else {
+      var dsv = d.count ? artNode("dots", { total: d.progress, lit: have }, d.count) : artNode(d.art || "hi", d.artA);
+      dsv.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      var r0 = dsv.querySelector("rect"); if (r0) th.style.background = r0.getAttribute("fill");
+      th.appendChild(dsv);
+    }
     var tg = el("div", "tags"); tg.appendChild(el("span", "tag " + (d.done ? "mint" : "cyan"), d.done ? "Done" : "Delusion"));
     c.appendChild(th);
     var b = el("div", "body"); tg.classList.add("cardtags"); b.appendChild(tg); b.appendChild(el("span", "title", d.t)); if (d.sub) b.appendChild(el("span", "line", d.sub));
