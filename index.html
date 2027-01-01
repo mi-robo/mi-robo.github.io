@@ -403,10 +403,14 @@ window.DATA = {
   .rows-note { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--silk-dim); }
   /* Delusion cards */
   .grid.dreams { grid-template-columns: minmax(0, 1fr); }
-  .card.dream { flex-direction: column; }
-  .card.dream .thumb { flex: none; width: 100%; aspect-ratio: 4 / 3; min-height: 0; }
-  .card.dream .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .card.dream .body { flex: 1 1 auto; min-width: 0; }
+  .card.dream { flex-direction: row; align-items: stretch; }
+  .card.dream .thumb { flex: 0 0 42%; width: 42%; aspect-ratio: auto; min-height: 0; height: auto; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+  .card.dream .thumb img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; display: block; border: 0; }
+  .card.dream .body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 0.3rem; padding: 0.7rem 0.85rem; }
+  .card.dream .cardtags { flex: none; align-items: flex-start; align-self: flex-start; }
+  .card.dream .cardtags .tag { align-self: flex-start; height: auto; }
+  .grid.dreams .card.dream .title { font-size: 1.2rem; line-height: 1.1; }
+  .grid.dreams .card.dream .line { font-size: 0.82rem; line-height: 1.35; }
   @media (min-width: 760px) { .grid.dreams { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .card.dream { cursor: default; }
   .card.dream:hover { transform: none; border-color: var(--line); box-shadow: var(--shadow); }
